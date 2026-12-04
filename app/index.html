@@ -3,153 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cozinha Leve Zero — App de Receitas Sem Açúcar, Sem Glúten e Sem Lactose</title>
+<title>Cozinha Leve Zero — App de Receitas Sem Acucar, Sem Gluten e Sem Lactose</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064E3B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23FAF7F2'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF7F2;
+    --bg: #FAFAF9;
     --surface: #FFFFFF;
-    --ink: #241711;
-    --muted: #6E5D53;
+    --sage-bg: #E3EFE6;
+    --cream-bg: #FFF7ED;
+    --emerald: #064E3B;
+    --emerald-deep: #04372A;
+    --cta: #16A34A;
+    --cta-dark: #15803D;
     --accent: #B85C38;
-    --accent-dark: #944425;
-    --sage: #2F6F4E;
-    --sage-soft: #E9F4EE;
-    --border: #EAE0D5;
-    --shadow: 0 8px 24px rgba(36,23,17,0.06);
+    --ink: #1F1714;
+    --muted: #5C504A;
+    --border: #E7DFD6;
+    --shadow: 0 10px 28px rgba(24,18,14,0.07);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 90px; }
-  header {
-    position: sticky; top: 0; z-index: 30;
-    background: rgba(250,247,242,0.92); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border); padding: 14px 16px;
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 92px; }
+
+  /* Rich Emerald App Hero Header (matches Sales Page) */
+  .app-hero {
+    background: linear-gradient(160deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+    color: #fff; padding: 18px 16px 26px; border-radius: 0 0 26px 26px;
+    box-shadow: 0 12px 32px rgba(4,55,42,0.22);
   }
-  .top-row { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .brand { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-  .brand span { background: var(--accent); color: #fff; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 99px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-top { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .brand span { background: #FACC15; color: #1F1714; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 99px; letter-spacing: 0.05em; }
+  .hero-actions { display: flex; gap: 8px; align-items: center; }
   .cart-btn {
-    background: var(--ink); color: #fff; border: none; border-radius: 99px;
-    padding: 9px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); color: #fff;
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 99px;
+    padding: 8px 13px; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
   }
-  .cart-btn .badge { background: var(--accent); color: #fff; border-radius: 99px; padding: 1px 7px; font-size: 0.75rem; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px; }
+  .cart-btn:hover { background: rgba(255,255,255,0.22); }
+  .cart-btn .badge { background: #FACC15; color: #1F1714; border-radius: 99px; padding: 1px 7px; font-size: 0.74rem; font-weight: 900; }
+  .hero-intro { max-width: 980px; margin: 16px auto 0; }
+  .hero-intro h1 { font-family: 'Fraunces', serif; font-size: clamp(1.35rem, 4vw, 1.9rem); line-height: 1.2; margin-bottom: 4px; }
+  .hero-intro p { font-size: 0.88rem; color: #A7F3D0; }
+  .search-wrap { max-width: 980px; margin: 16px auto 0; }
   .search-box {
-    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow);
+    background: #fff; border-radius: 14px; padding: 12px 15px;
+    display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 26px rgba(0,0,0,0.18);
   }
-  .search-box input { border: none; outline: none; width: 100%; font-size: 0.98rem; font-family: inherit; color: var(--ink); background: transparent; }
-  .quick-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .search-box input { border: none; outline: none; width: 100%; font-size: 0.96rem; font-family: inherit; color: var(--ink); }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px; }
+  .quick-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .quick-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     background: var(--surface); border: 1px solid var(--border); color: var(--ink);
-    padding: 7px 13px; border-radius: 99px; font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    padding: 7px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.15s;
   }
-  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chip.sage.active { background: var(--sage); border-color: var(--sage); color: #fff; }
-  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 6px; scrollbar-width: none; }
+  .chip:hover { border-color: var(--emerald); }
+  .chip.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .chip.accent.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 10px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .stats-line { font-size: 0.84rem; color: var(--muted); margin: 10px 0 14px; display: flex; justify-content: space-between; align-items: center; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 16px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.15s, border-color 0.15s;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  .stats-line { font-size: 0.82rem; color: var(--muted); margin: 4px 0 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .print-mini {
+    background: var(--cream-bg); color: #9A3412; border: 1px solid #F3D9B8; border-radius: 99px;
+    padding: 5px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
   }
-  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .cat-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); background: var(--sage-soft); padding: 3px 8px; border-radius: 6px; }
-  .fav-btn { background: none; border: none; font-size: 1.15rem; cursor: pointer; color: #C7B9AE; line-height: 1; }
-  .fav-btn.on { color: #D94E4E; }
-  .card h3 { font-family: 'Fraunces', serif; font-size: 1.08rem; line-height: 1.3; }
-  .card p { font-size: 0.85rem; color: var(--muted); }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; font-weight: 600; color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--border); }
-  .meta span { background: var(--bg); padding: 3px 8px; border-radius: 6px; }
+
+  /* Boutique Visual Recipe Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    overflow: hidden; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--emerald); box-shadow: 0 16px 34px rgba(6,78,59,0.12); }
+  .card-img-wrap { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #EFE9E1; }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+  .card:hover .card-img-wrap img { transform: scale(1.04); }
+  .time-pill {
+    position: absolute; bottom: 10px; left: 10px; background: rgba(20,14,12,0.78); backdrop-filter: blur(6px);
+    color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+  }
+  .air-pill {
+    position: absolute; bottom: 10px; right: 10px; background: #FACC15; color: #1F1714;
+    font-size: 0.7rem; font-weight: 900; padding: 4px 8px; border-radius: 8px;
+  }
+  .fav-btn {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.92); border: none; font-size: 1.05rem; cursor: pointer;
+    color: #B8ACA4; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+  .fav-btn.on { color: #DC2626; }
+  .card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cat-tag { align-self: flex-start; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #065F46; background: #D1FAE5; padding: 3px 8px; border-radius: 6px; }
+  .card h3 { font-family: 'Fraunces', serif; font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
+  .card p { font-size: 0.84rem; color: var(--muted); flex: 1; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 4px; border-top: 1px dashed var(--border); font-size: 0.78rem; font-weight: 700; color: var(--emerald); }
 
   /* Modal */
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(20,12,8,0.58); z-index: 60;
-    display: none; align-items: flex-end; justify-content: center;
-  }
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,10,8,0.65); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; }
   .modal-bg.open { display: flex; }
   @media (min-width: 700px) { .modal-bg { align-items: center; padding: 20px; } }
-  .modal {
-    background: var(--surface); width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
-    border-radius: 22px 22px 0 0; padding: 22px 20px 30px; position: relative;
+  .modal { background: var(--surface); width: 100%; max-width: 650px; max-height: 92vh; overflow-y: auto; border-radius: 22px 22px 0 0; position: relative; }
+  @media (min-width: 700px) { .modal { border-radius: 22px; } }
+  .modal-banner { position: relative; height: 220px; background: #1F1714; }
+  .modal-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .close-x {
+    position: absolute; top: 14px; right: 14px; z-index: 5; background: rgba(255,255,255,0.95);
+    border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
-  @media (min-width: 700px) { .modal { border-radius: 20px; padding: 28px; } }
-  .close-x { position: sticky; top: 0; float: right; background: var(--bg); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 700; }
-  .modal h2 { font-family: 'Fraunces', serif; font-size: 1.45rem; margin: 8px 0 6px; padding-right: 40px; }
-  .section-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 800; margin: 18px 0 10px; }
+  .modal-pad { padding: 20px 22px 28px; }
+  .modal h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; line-height: 1.2; margin: 8px 0 6px; }
+  .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); font-weight: 800; margin: 18px 0 10px; }
   .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.94rem; background: var(--bg); padding: 10px 12px; border-radius: 10px; }
-  .check-list input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--sage); flex-shrink: 0; }
-  .tip-box { background: var(--sage-soft); border-left: 4px solid var(--sage); padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; margin-top: 16px; color: #1E4A34; }
-  .btn-primary {
-    width: 100%; margin-top: 16px; background: var(--accent); color: #fff; border: none; border-radius: 12px;
-    padding: 13px 16px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
-  }
-  .btn-primary:hover { background: var(--accent-dark); }
-  .btn-secondary {
-    width: 100%; margin-top: 10px; background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 12px;
-    padding: 11px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-  }
+  .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.93rem; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 11px; }
+  .check-list input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--cta); flex-shrink: 0; }
+  .tip-box { background: var(--cream-bg); border-left: 4px solid var(--accent); padding: 13px 15px; border-radius: 11px; font-size: 0.88rem; margin-top: 16px; color: #5C2812; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  @media (max-width: 520px) { .btn-row { grid-template-columns: 1fr; } }
+  .btn-primary { background: var(--cta); color: #fff; border: none; border-radius: 12px; padding: 13px 16px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+  .btn-primary:hover { background: var(--cta-dark); }
+  .btn-secondary { background: var(--bg); color: var(--ink); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
 
-  /* Bottom nav */
+  /* 14-Day Plan & Substitutions */
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
+  .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+  .plan-day { display: inline-block; background: var(--emerald); color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .plan-row { font-size: 0.86rem; padding: 5px 0; border-bottom: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 8px; }
+  .plan-row:last-child { border-bottom: none; }
+  .plan-row button { background: none; border: none; color: var(--emerald); font-weight: 700; text-align: right; cursor: pointer; font-family: inherit; font-size: 0.84rem; text-decoration: underline; }
+
+  .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .sub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+  .sub-card h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--emerald); margin-bottom: 8px; }
+  .sub-item { background: var(--bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.86rem; }
+  .sub-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+  /* Bottom Navigation */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-    background: var(--surface); border-top: 1px solid var(--border);
-    display: flex; justify-content: center; gap: 8px; padding: 10px 16px;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 6px; padding: 9px 10px;
   }
   .nav-btn {
-    flex: 1; max-width: 220px; border: none; background: transparent; padding: 8px 10px; border-radius: 10px;
-    font-weight: 700; font-size: 0.84rem; color: var(--muted); cursor: pointer;
+    flex: 1; max-width: 190px; border: none; background: transparent; padding: 9px 8px; border-radius: 11px;
+    font-weight: 700; font-size: 0.8rem; color: var(--muted); cursor: pointer; transition: 0.15s;
   }
-  .nav-btn.active { background: var(--bg); color: var(--accent); }
-  .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-  .plan-card h4 { font-family: 'Fraunces', serif; color: var(--accent); margin-bottom: 6px; }
-  .plan-card div { font-size: 0.86rem; margin-bottom: 4px; color: var(--ink); }
+  .nav-btn.active { background: var(--sage-bg); color: var(--emerald); }
+
+  @media print {
+    .app-hero, .bottom-nav, .quick-row, .tabs, .btn-row, .close-x, .print-mini { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .modal-bg { position: static; background: none; }
+    .modal { max-height: none; box-shadow: none; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="top-row">
+<div class="app-hero">
+  <div class="hero-top">
     <div class="brand">Cozinha Leve <span>ZERO</span></div>
-    <button class="cart-btn" onclick="openList()">Lista de Compras <span class="badge" id="listCount">0</span></button>
+    <div class="hero-actions">
+      <button class="cart-btn" onclick="openList()">Lista <span class="badge" id="listCount">0</span></button>
+    </div>
   </div>
-</header>
+  <div class="hero-intro">
+    <h1>Sua cozinha sem acucar, sem gluten e sem lactose</h1>
+    <p>36 receitas brasileiras reais • Cardapio de 14 dias • Guia de Substituicoes</p>
+  </div>
+  <div class="search-wrap" id="searchWrap">
+    <div class="search-box">
+      <input type="text" id="q" placeholder="Busque por receita ou ingrediente (ex.: banana, cacau, frango, pao)..." oninput="render()">
+    </div>
+  </div>
+</div>
 
+<!-- VIEW 1: RECIPES -->
 <main class="wrap" id="viewRecipes">
-  <div class="search-box">
-    <input type="text" id="q" placeholder="Busque por receita ou ingrediente (ex.: banana, cacau, frango, pao)..." oninput="render()">
-  </div>
-  <div class="quick-toggles">
-    <button class="chip sage" id="fQuick" onclick="toggleFlag('quick')">Ate 15 min</button>
-    <button class="chip sage" id="fAir" onclick="toggleFlag('airfryer')">Airfryer</button>
-    <button class="chip sage" id="fFav" onclick="toggleFlag('fav')">Favoritas</button>
+  <div class="quick-row">
+    <div class="quick-toggles">
+      <button class="chip accent" id="fQuick" onclick="toggleFlag('quick')">Ate 15 min</button>
+      <button class="chip accent" id="fAir" onclick="toggleFlag('airfryer')">Airfryer</button>
+      <button class="chip accent" id="fFav" onclick="toggleFlag('fav')">Favoritas</button>
+    </div>
+    <button class="print-mini" onclick="window.print()">Imprimir / PDF</button>
   </div>
   <div class="tabs" id="catTabs"></div>
   <div class="stats-line">
     <span id="countText">Carregando receitas...</span>
-    <span>100% Sem Acucar, Sem Gluten, Sem Lactose</span>
+    <span>Toque em qualquer prato para abrir o modo cozinha</span>
   </div>
   <div class="grid" id="grid"></div>
 </main>
 
+<!-- VIEW 2: 14-DAY MEAL PLAN -->
 <main class="wrap" id="viewPlan" style="display:none">
-  <h2 style="font-family:'Fraunces',serif;font-size:1.5rem;margin-bottom:6px">Cardapio Pratico — 14 Dias Leves</h2>
-  <p style="color:var(--muted);font-size:0.92rem;margin-bottom:16px">Combinacoes prontas usando apenas receitas deste app (cafe, almoco, lanche e sobremesa sem culpa).</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div>
+      <h2 style="font-family:'Fraunces',serif;font-size:1.55rem">Cardapio Pratico — 14 Dias Leves</h2>
+      <p style="color:var(--muted);font-size:0.9rem">Clique em qualquer prato abaixo para abrir a receita na hora.</p>
+    </div>
+    <button class="print-mini" onclick="window.print()">Imprimir Cardapio em PDF</button>
+  </div>
   <div class="plan-grid" id="planGrid"></div>
 </main>
 
-<div class="bottom-nav">
-  <button class="nav-btn active" id="navRec" onclick="switchView('recipes')">Receitas Zero</button>
-  <button class="nav-btn" id="navPlan" onclick="switchView('plan')">Cardapio Pronto</button>
-  <button class="nav-btn" onclick="openList()">Lista de Compras</button>
-</div>
+<!-- VIEW 3: SUBSTITUTIONS GUIDE -->
+<main class="wrap" id="viewSubs" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div>
+      <h2 style="font-family:'Fraunces',serif;font-size:1.55rem">Guia Inteligente de Substituicoes</h2>
+      <p style="color:var(--muted);font-size:0.9rem">Trocas exatas para adaptar qualquer receita da sua familia mantendo sabor e textura.</p>
+    </div>
+    <button class="print-mini" onclick="window.print()">Salvar Guia em PDF</button>
+  </div>
+  <div class="sub-grid" id="subsGrid"></div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="navRec" onclick="switchView('recipes')">Receitas (36)</button>
+  <button class="nav-btn" id="navPlan" onclick="switchView('plan')">Cardapio 14d</button>
+  <button class="nav-btn" id="navSubs" onclick="switchView('subs')">Substituicoes</button>
+  <button class="nav-btn" onclick="openList()">Lista (<span id="navListCount">0</span>)</button>
+</nav>
 
 <!-- Recipe Modal -->
 <div class="modal-bg" id="recModal" onclick="if(event.target===this)closeModal('recModal')">
@@ -159,81 +238,115 @@
 <!-- Shopping List Modal -->
 <div class="modal-bg" id="listModal" onclick="if(event.target===this)closeModal('listModal')">
   <div class="modal">
-    <button class="close-x" onclick="closeModal('listModal')">x</button>
-    <h2>Lista de Compras</h2>
-    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Itens adicionados das suas receitas escolhidas.</p>
-    <ul class="check-list" id="shopList"></ul>
-    <button class="btn-primary" onclick="copyList()">Copiar lista para o WhatsApp</button>
-    <button class="btn-secondary" onclick="clearList()">Limpar lista</button>
+    <div class="modal-pad">
+      <button class="close-x" onclick="closeModal('listModal')" style="position:static;float:right">x</button>
+      <h2>Lista de Compras</h2>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:14px">Itens adicionados das suas receitas escolhidas.</p>
+      <ul class="check-list" id="shopList"></ul>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="copyList()">Copiar para o WhatsApp</button>
+        <button class="btn-secondary" onclick="clearList()">Limpar lista</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
+const IMG_MAP = {
+  "Bolos Fofinhos": "/assets/bolo-chocolate-caseiro.jpg",
+  "Paes Sem Gluten": "/assets/pao-caseiro-sem-trigo.jpg",
+  "Sobremesas Zero": "/assets/mousse-chocolate-morangos.jpg",
+  "Airfryer e Praticas": "/assets/pizza-airfryer.jpg",
+  "Cafes e Lanches": "/assets/pao-frigideira.jpg",
+  "Almocos e Jantares": "/assets/lasanha-abobrinha.jpg"
+};
+const SPECIAL_IMG = {
+  8: "/assets/pao-frigideira.jpg",
+  9: "/assets/pao-de-queijo.jpg",
+  10: "/assets/pao-de-queijo.jpg",
+  19: "/assets/pizza-airfryer.jpg",
+  21: "/assets/cookies-crocantes.jpg",
+  23: "/assets/cookies-crocantes.jpg",
+  30: "/assets/bolo-chocolate-caseiro.jpg"
+};
+
 const RECIPES = [
-  // BOLOS FOFINHOS
   {id:1,cat:"Bolos Fofinhos",name:"Bolo de Chocolate Fofinho de 10 Minutos",time:10,air:false,desc:"Super umido, massa macia e calda cremosa de cacau sem acucar.",ing:["3 ovos","3 colheres (sopa) de cacau 100%","4 colheres (sopa) de farinha de aveia sem gluten","3 colheres (sopa) de xilitol ou eritritol","3 colheres (sopa) de oleo de coco","100 ml de leite de coco","1 colher (cha) de fermento quimico"],steps:["Bata os ovos, o oleo de coco e o leite de coco por 1 minuto.","Acrescente o cacau, a farinha de aveia e o adocante, misturando ate ficar liso.","Incorpore o fermento delicadamente.","Asse em forma untada a 180C por 25 min ou 3 min no micro-ondas em refratario fundo."],tip:"Para a calda brilhante, misture 2 colheres de leite de coco, 1 colher de cacau 100% e 1 colher de xilitol no fogo baixo por 2 minutos."},
   {id:2,cat:"Bolos Fofinhos",name:"Bolo de Cenoura Fofinho com Calda Zero",time:35,air:false,desc:"Classico de padaria, bem laranjinha e sem farinha de trigo.",ing:["2 cenouras medias picadas","3 ovos","1/2 xicara de oleo de coco ou girassol","1/2 xicara de xilitol","1 xicara de farinha de arroz","1/2 xicara de polvilho doce","1 colher (sopa) de fermento"],steps:["Bata no liquidificador as cenouras, ovos, oleo e adocante ate virar um creme liso.","Despeje em uma tigela e misture a farinha de arroz e o polvilho doce.","Adicione o fermento por ultimo e leve ao forno preaquecido a 180C por 35 minutos."],tip:"O polvilho doce garante que o bolo nao fique esfarelando depois de frio."},
   {id:3,cat:"Bolos Fofinhos",name:"Bolo de Banana Caramelada Sem Acucar",time:25,air:true,desc:"Adocado naturalmente com banana bem madura e toque de canela.",ing:["3 bananas nanicas bem maduras","3 ovos","1 xicara de aveia em flocos finos sem gluten","2 colheres (sopa) de oleo de coco","1 colher (cha) de canela em po","1 colher (sopa) de fermento"],steps:["Amasse 2 bananas bem maduras e misture com os ovos e o oleo de coco.","Junte a aveia, a canela e o fermento.","Coloque rodelas da terceira banana no fundo da forma e despeje a massa.","Asse por 25 minutos a 180C (ou 18 min na Airfryer a 160C)."],tip:"Quanto mais pintadinha a casca da banana, mais doce e umido o bolo fica sem precisar de adocante."},
   {id:4,cat:"Bolos Fofinhos",name:"Bolo de Fuba Cremoso da Fazenda",time:35,air:false,desc:"Sabor de cafe da tarde na roca, zero leite de vaca e zero gluten.",ing:["3 ovos","200 ml de leite de coco","200 ml de agua morna","1 xicara de fuba mimoso","1/2 xicara de coco ralado sem acucar","1/2 xicara de xilitol","3 colheres (sopa) de oleo de coco","1 colher (sopa) de fermento"],steps:["Bata todos os ingredientes no liquidificador, exceto o fermento.","Misture o fermento suavemente com uma colher.","Despeje em forma untada com oleo de coco e fuba e asse a 180C por 35 a 40 minutos."],tip:"Espere amornar antes de cortar para a camada cremosa firmar perfeitamente."},
   {id:5,cat:"Bolos Fofinhos",name:"Bolo Gelado de Coco Molhadinho",time:30,air:false,desc:"Massa leve embebida em leite de coco suave.",ing:["3 ovos","1 xicara de farinha de arroz","1/2 xicara de amido de milho","1/2 xicara de xilitol","200 ml de leite de coco","3 colheres (sopa) de oleo de coco","1 colher (sopa) de fermento","50 g de coco ralado para finalizar"],steps:["Bata ovos, leite de coco, oleo e adocante.","Adicione os secos peneirados e por fim o fermento.","Asse a 180C por 30 minutos.","Fure o bolo morno com garfo, regue com mais 100 ml de leite de coco e cubra com coco ralado."],tip:"Fica ainda melhor depois de 3 horas na geladeira."},
   {id:6,cat:"Bolos Fofinhos",name:"Bolo de Laranja Inteira Super Umido",time:35,air:false,desc:"Aromatico, fofinho e perfeito com cafe coado.",ing:["1 laranja pera descascada sem sementes","3 ovos","1/3 xicara de azeite suave","1/2 xicara de eritritol ou xilitol","1 xicara de farinha de amendoas ou arroz","1/2 xicara de polvilho doce","1 colher (sopa) de fermento"],steps:["Bata a laranja picada, ovos, azeite e adocante no liquidificador.","Transfira para tigela e junte as farinhas e o fermento.","Asse em forma de furo central a 180C por 35 minutos."],tip:"Retire toda a parte branca central da laranja para nao amargar."},
-
-  // PAES SEM GLUTEN
   {id:7,cat:"Paes Sem Gluten",name:"Pao Caseiro Fofinho de Liquidificador",time:35,air:false,desc:"Casquinha dourada e miolo macio que nao esfarela.",ing:["3 ovos","1 xicara de agua morna","3 colheres (sopa) de azeite","1 xicara de farinha de arroz","1/2 xicara de polvilho doce","1/2 xicara de farinha de amendoas ou grao-de-bico","1 colher (cha) de sal","1 envelope de fermento biologico seco (10g)","1 colher (cha) de psyllium"],steps:["Bata os liquidos, ovos, sal e psyllium no liquidificador.","Junte as farinhas e bata mais 1 minuto ate formar massa cremosa espessa.","Acrescente o fermento biologico e pulse rapidamente.","Coloque em forma de pao untada, deixe crescer 30 min e asse a 180C por 35 minutos."],tip:"O psyllium e o segredo que da elasticidade e deixa o miolo igual pao tradicional."},
   {id:8,cat:"Paes Sem Gluten",name:"Pao de Frigideira Pronto em 5 Minutos",time:5,air:false,desc:"Substitui o pao frances no cafe da manha sem sujeira.",ing:["1 ovo","2 colheres (sopa) de farinha de aveia ou arroz","1 colher (sopa) de polvilho doce","2 colheres (sopa) de agua ou leite vegetal","1 pitada de sal","1/2 colher (cha) de fermento quimico"],steps:["Misture tudo com um garfo em uma tigelinha ate ficar homogeneo.","Despeje em frigideira antiaderente untada em fogo bem baixo e tampe.","Quando firmar em cima (cerca de 2 min), vire e doure o outro lado por 1 minuto."],tip:"Voce pode cortar ao meio e rechear com frango desfiado ou pasta de abacate."},
   {id:9,cat:"Paes Sem Gluten",name:"Pao de Queijo Zero Lactose de Tapioca",time:15,air:true,desc:"Crocante por fora e puxa-puxa por dentro usando batata-doce.",ing:["1 xicara de pure de batata-doce cozida","1 xicara de polvilho azedo","1/2 xicara de polvilho doce","3 colheres (sopa) de azeite","1 colher (cha) de sal","Agua morna ate dar ponto de enrolar"],steps:["Amasse a batata-doce ainda morna com o azeite e o sal.","Incorpore os polvilhos e pingue agua aos poucos ate desgrudar das maos.","Faca bolinhas e leve a Airfryer a 180C por 12 a 15 minutos."],tip:"Adicione 1 colher de levedura nutricional para dar sabor intenso de queijo sem lactose."},
   {id:10,cat:"Paes Sem Gluten",name:"Bisnaguinha Macia de Inhame",time:25,air:true,desc:"Levinha, nutritiva e perfeita para congelar a semana toda.",ing:["1 xicara de inhame cozido e amassado","1 ovo","1 xicara de polvilho doce","1/2 xicara de farinha de arroz","2 colheres (sopa) de azeite","1 colher (cha) de sal","1 colher (cha) de fermento quimico"],steps:["Misture o inhame morno com ovo, azeite e sal.","Adicione polvilho, farinha de arroz e fermento ate formar massa moldavel.","Modele bisnaguinhas pequenas e asse a 180C por 20 minutos."],tip:"Congele ja assadas e aqueca 3 minutos na Airfryer quando quiser comer quentinha."},
   {id:11,cat:"Paes Sem Gluten",name:"Pao de Micro-ondas Proteico 2 Minutos",time:3,air:false,desc:"Macio, fofinho e salva qualquer lanche corrido.",ing:["1 ovo","2 colheres (sopa) de farinha de amendoas ou amendoim","1 colher (sopa) de agua","1 pitada de sal","1/2 colher (cha) de fermento"],steps:["Bata bem o ovo com um garfo para nao ficar com cheiro.","Misture a farinha, agua, sal e fermento.","Leve ao micro-ondas em potinho quadrado untado por 1 minuto e 40 segundos."],tip:"Corte em duas fatias e doure 1 minuto na sanduicheira para ficar crocante."},
   {id:12,cat:"Paes Sem Gluten",name:"Focaccia Macia de Alecrim Sem Trigo",time:30,air:false,desc:"Aromatica com azeite, sal grosso e alecrim fresco.",ing:["1 xicara de farinha de arroz","1/2 xicara de polvilho doce","1/2 xicara de fecula de batata","1 colher (sopa) de psyllium","1 e 1/4 xicara de agua morna","3 colheres (sopa) de azeite","10 g de fermento biologico seco","Alecrim e sal grosso"],steps:["Misture os secos e adicione agua morna e azeite batendo bem com espatula.","Espalhe em assadeira retangular untada e deixe descansar 25 minutos.","Faca furinhos com os dedos molhados em azeite, salpique alecrim e asse a 200C por 25 minutos."],tip:"Sirva quentinha acompanhando sopas ou pastas caseiras."},
-
-  // SOBREMESAS SEM CULPA
-  {id:13,cat:"Sobremesas Zero",name:"Mousse Cremosa de Chocolate com Morango 5 Min",time:5,air:false,desc:"Textura aveludada de confeitaria usando apenas 4 ingredientes.",ing:["1 abacate pequeno bem maduro ou 200 ml de creme de coco gelado","3 colheres (sopa) de cacau 100%","3 colheres (sopa) de xilitol","1 colher (cha) de extrato de baunilha","Morangos frescos picados para montar"],steps:["Bata o creme de coco bem gelado (ou abacate) com cacau, xilitol e baunilha ate ficar aerado.","Monte camadas em tacinhas intercalando com morangos frescos.","Sirva imediatamente ou gele por 20 minutos."],tip:"Deixe a lata de leite de coco na geladeira de vespera e use a parte cremosa de cima para textura de chantilly."},
-  {id:14,cat:"Sobremesas Zero",name:"Pudim Cremoso de Coco Zero Acucar",time:40,air:false,desc:"Lisinho, sem furinhos e sem leite condensado tradicional.",ing:["400 ml de leite de coco","200 ml de leite vegetal de sua preferencia","4 ovos","1/2 xicara de xilitol","1 colher (cha) de baunilha"],steps:["Bata todos os ingredientes no liquidificador por 1 minuto.","Despeje em forma untada com oleo de coco (ou calda de ameixa/eritritol).","Asse em banho-maria a 180C por 40 minutos e leve a geladeira por 4 horas antes de desenformar."],tip:"Para calda rapida sem acucar, ferva 4 ameixas secas com 100 ml de agua e bata no mixer."},
+  {id:13,cat:"Sobremesas Zero",name:"Mousse Cremosa de Chocolate com Morango 5 Min",time:5,air:false,desc:"Textura aveludada de confeitaria usando apenas 4 ingredientes.",ing:["200 ml de creme de coco bem gelado","3 colheres (sopa) de cacau 100%","3 colheres (sopa) de xilitol","1 colher (cha) de extrato de baunilha","Morangos frescos picados para montar"],steps:["Bata o creme de coco bem gelado com cacau, xilitol e baunilha ate ficar aerado.","Monte camadas em tacinhas intercalando com morangos frescos.","Sirva imediatamente ou gele por 20 minutos."],tip:"Deixe a lata de leite de coco na geladeira de vespera e use a parte cremosa de cima para textura de chantilly."},
+  {id:14,cat:"Sobremesas Zero",name:"Pudim Cremoso de Coco Zero Acucar",time:40,air:false,desc:"Lisinho, sem furinhos e sem leite condensado tradicional.",ing:["400 ml de leite de coco","200 ml de leite vegetal de sua preferencia","4 ovos","1/2 xicara de xilitol","1 colher (cha) de baunilha"],steps:["Bata todos os ingredientes no liquidificador por 1 minuto.","Despeje em forma untada com oleo de coco.","Asse em banho-maria a 180C por 40 minutos e leve a geladeira por 4 horas antes de desenformar."],tip:"Para calda rapida sem acucar, ferva 4 ameixas secas com 100 ml de agua e bata no mixer."},
   {id:15,cat:"Sobremesas Zero",name:"Torta Cremosa de Limao Sem Forno",time:15,air:false,desc:"Base crocante de castanha e creme azedinho irresistivel.",ing:["1 xicara de castanha-de-caju ou amendoim torrado triturado","2 colheres (sopa) de oleo de coco","200 ml de creme de coco gelado","Suco de 2 limoes Tahiti","4 colheres (sopa) de xilitol","Raspas de limao"],steps:["Misture a castanha triturada com oleo de coco e pressione no fundo de tacinhas.","Bata o creme de coco com suco de limao e xilitol ate engrossar na hora.","Despeje sobre a base, salpique raspas de limao e gele por 30 minutos."],tip:"O acido do limao encorpa o creme de coco naturalmente em segundos."},
   {id:16,cat:"Sobremesas Zero",name:"Brigadeiro de Colher Zero em 5 Minutos",time:5,air:false,desc:"Mata a vontade de doce sem pesar na consciencia.",ing:["200 ml de leite de coco concentrado","2 colheres (sopa) de cacau 100%","3 colheres (sopa) de xilitol","1 colher (cha) de oleo de coco"],steps:["Misture tudo em panela pequena fora do fogo.","Leve ao fogo baixo mexendo sempre por cerca de 5 a 7 minutos ate engrossar.","Transfira para um potinho e coma morno ou gelado."],tip:"Adicione 2 quadradinhos de chocolate 70% zero acucar no final para brilho extra."},
   {id:17,cat:"Sobremesas Zero",name:"Sorvete Natural Cremoso de Banana e Cacau",time:5,air:false,desc:"2 ingredientes, pronto no processador na hora.",ing:["3 bananas maduras congeladas em rodelas","2 colheres (sopa) de cacau 100%","2 colheres (sopa) de leite vegetal se precisar ajudar a bater"],steps:["Coloque as bananas congeladas e o cacau no processador.","Bata pulsando ate virar um sorvete super cremoso estilo italiano.","Sirva na hora com nibs de cacau ou pasta de amendoim."],tip:"Se congelar as bananas bem maduras, nao precisa de nenhuma gota de adocante."},
   {id:18,cat:"Sobremesas Zero",name:"Pave Leve de Amendoim Sem Gluten",time:15,air:false,desc:"Camadas cremosas de pacoca natural e chocolate.",ing:["200 ml de leite de coco","3 colheres (sopa) de pasta de amendoim integral","3 colheres (sopa) de xilitol","1 colher (sopa) de amido de milho","Amendoim triturado e cacau para camadas"],steps:["Cozinhe leite de coco, pasta de amendoim, xilitol e amido em fogo baixo ate virar creme.","Monte camadas em refratario alternando creme, amendoim triturado e cacau.","Gele por 2 horas."],tip:"Fica perfeito servido bem gelado em potinhos individuais."},
-
-  // AIRFRYER & PRATICAS
   {id:19,cat:"Airfryer e Praticas",name:"Pizza Crocante de Frigideira ou Airfryer",time:12,air:true,desc:"Massa fininha sem trigo pronta em minutos.",ing:["1 ovo","3 colheres (sopa) de goma de tapioca","2 colheres (sopa) de farinha de arroz","2 colheres (sopa) de agua","1 pitada de sal","Molho de tomate caseiro, frango ou atum e oregano"],steps:["Misture ovo, tapioca, farinha, agua e sal.","Espalhe em frigideira antiaderente untada e doure os dois lados.","Cubra com molho de tomate, recheio de sua escolha e leve 5 minutos na Airfryer a 180C."],tip:"Regue com fio de azeite e folhas de manjericao fresco ao sair."},
-  {id:20,cat:"Airfryer e Praticas",name:"Coxinha Dourada de Batata-Doce na Airfryer",time:15,air:true,desc:"Crocante sem oleo de fritura e sem farinha de trigo.",ing:["1 xicara de batata-doce cozida e amassada","1 xicara de frango cozido e desfiado temperado","2 colheres (sopa) de farinha de linhaca ou flocos de milho triturados para empanar","Sal e salsinha"],steps:["Misture a batata-doce com metade do frango temperado ate virar massa firme.","Abra na palma da mao, recheie com o restante do frango e modele em formato de coxinha.","Passe na farinha de linhaca e leve a Airfryer a 200C por 12 a 15 minutos."],tip:"Pincele um fio de azeite antes de assar para dourar por igual."},
+  {id:20,cat:"Airfryer e Praticas",name:"Coxinha Dourada de Batata-Doce na Airfryer",time:15,air:true,desc:"Crocante sem oleo de fritura e sem farinha de trigo.",ing:["1 xicara de batata-doce cozida e amassada","1 xicara de frango cozido e desfiado temperado","2 colheres (sopa) de farinha de linhaca para empanar","Sal e salsinha"],steps:["Misture a batata-doce com metade do frango temperado ate virar massa firme.","Abra na palma da mao, recheie com o restante do frango e modele em formato de coxinha.","Passe na farinha de linhaca e leve a Airfryer a 200C por 12 a 15 minutos."],tip:"Pincele um fio de azeite antes de assar para dourar por igual."},
   {id:21,cat:"Airfryer e Praticas",name:"Cookies Crocantes de Chocolate Zero",time:12,air:true,desc:"Prontos em 12 minutos na Airfryer com gotas de chocolate 70%.",ing:["1 ovo","3 colheres (sopa) de pasta de amendoim ou oleo de coco","3 colheres (sopa) de xilitol","1 xicara de farinha de aveia sem gluten","1/2 colher (cha) de fermento","40 g de chocolate 70% picado sem acucar"],steps:["Misture ovo, pasta de amendoim e adocante.","Junte a farinha de aveia, fermento e chocolate picado.","Faca bolinhas achatadas sobre papel manteiga e asse na Airfryer a 160C por 10 a 12 minutos."],tip:"Eles saem macios e ficam crocantes apos esfriarem 5 minutos."},
   {id:22,cat:"Airfryer e Praticas",name:"Empadinha de Frango que Derrete na Boca",time:15,air:true,desc:"Massa leve de grao-de-bico sem gluten e sem manteiga.",ing:["1 xicara de grao-de-bico cozido e escorrido","2 colheres (sopa) de azeite","3 colheres (sopa) de farinha de arroz","Sal a gosto","Frango desfiado cremoso com molho de tomate para rechear"],steps:["Processe o grao-de-bico com azeite, sal e farinha de arroz ate virar massa modelavel.","Forre forminhas de silicone, coloque o recheio e tampe com mais massa.","Asse na Airfryer a 180C por 15 minutos."],tip:"Tambem fica deliciosa com recheio de palmito ou atum."},
   {id:23,cat:"Airfryer e Praticas",name:"Bolinho de Chuva Fofinho na Airfryer",time:12,air:true,desc:"Zero fritura, polvilhado com canela e eritritol.",ing:["1 ovo","1 banana amassada","4 colheres (sopa) de farinha de arroz","2 colheres (sopa) de leite de coco","1 colher (cha) de fermento","Canela em po para polvilhar"],steps:["Misture todos os ingredientes ate formar massa cremosa firme.","Coloque colheradas em forminhas de silicone untadas.","Asse na Airfryer a 180C por 10 a 12 minutos e passe na canela."],tip:"Sirva quentinho acompanhando cafe coado na hora."},
   {id:24,cat:"Airfryer e Praticas",name:"Chips Crocantes de Batata-Doce com Alecrim",time:15,air:true,desc:"Petisco salgado saudavel para substituir salgadinhos.",ing:["1 batata-doce media fatiada bem fininha","1 colher (sopa) de azeite","Sal e alecrim picado"],steps:["Seque bem as fatias finas com papel toalha.","Envolva no azeite, sal e alecrim.","Leve a Airfryer a 160C por 12 a 15 minutos sacudindo o cesto na metade do tempo."],tip:"Quanto mais finas as rodelas, mais crocantes ficam."},
-
-  // CAFES DA MANHA
   {id:25,cat:"Cafes e Lanches",name:"Panqueca Americana Fofinha de Aveia",time:8,air:false,desc:"Alta, macia e pronta em 8 minutos na frigideira.",ing:["1 ovo","1 banana madura amassada","4 colheres (sopa) de farinha de aveia sem gluten","2 colheres (sopa) de leite vegetal","1/2 colher (cha) de fermento","Canela a gosto"],steps:["Misture todos os ingredientes com garfo ate ficar cremoso.","Coloque conchas pequenas em frigideira antiaderente untada em fogo baixo.","Vire quando surgirem bolhinhas na superficie."],tip:"Sirva com morangos picados e um fio de pasta de amendoim."},
   {id:26,cat:"Cafes e Lanches",name:"Crepioca Fofinha Recheada de Frango",time:6,air:false,desc:"Rica em proteina e sacia por horas.",ing:["2 ovos","2 colheres (sopa) de goma de tapioca","1 colher (sopa) de agua","Sal e oregano","3 colheres (sopa) de frango desfiado temperado"],steps:["Bata ovos, tapioca, agua e sal ate espumar levemente.","Doure em frigideira antiaderente dos dois lados.","Recheie com frango quente e dobre ao meio."],tip:"A colher de agua deixa a massa mais leve e menos borrachuda."},
   {id:27,cat:"Cafes e Lanches",name:"Waffle Crocante de Banana e Cacau",time:8,air:false,desc:"Doce natural perfeito para o cafe de domingo.",ing:["1 ovo","1 banana madura","3 colheres (sopa) de farinha de aveia","1 colher (sopa) de cacau 100%","1/2 colher (cha) de fermento"],steps:["Amasse a banana e misture todos os ingredientes.","Asse na maquina de waffle untada (ou sanduicheira) por 4 a 5 minutos."],tip:"Se usar sanduicheira comum, nao abra nos primeiros 3 minutos."},
   {id:28,cat:"Cafes e Lanches",name:"Muffin Salgado de Legumes para Semana",time:15,air:true,desc:"Faca 6 unidades de uma vez e tenha lanche pronto por 4 dias.",ing:["3 ovos","1/2 xicara de cenoura ralada","1/2 xicara de abobrinha ralada espremida","4 colheres (sopa) de farinha de arroz","2 colheres (sopa) de azeite","Sal, cheiro-verde e 1 colher (cha) de fermento"],steps:["Bata os ovos com azeite e sal.","Misture os legumes, a farinha e o fermento.","Distribua em forminhas de silicone e asse na Airfryer a 170C por 14 minutos."],tip:"Otimo para levar na marmita do trabalho."},
   {id:29,cat:"Cafes e Lanches",name:"Mingau Cremoso de Aveia com Maca e Canela",time:7,air:false,desc:"Quentinho, reconfortante e zero lactose.",ing:["4 colheres (sopa) de aveia em flocos sem gluten","250 ml de leite de coco diluido ou leite de amendoas","1/2 maca picadinha","1 colher (cha) de canela","1 colher (cha) de xilitol (opcional)"],steps:["Leve todos os ingredientes a panela em fogo baixo.","Mexa por 5 a 7 minutos ate a aveia ficar cremosa e a maca macia.","Finalize com canela por cima."],tip:"Acrescente 1 colher de chia no final para aumentar a saciedade."},
   {id:30,cat:"Cafes e Lanches",name:"Bolinho de Caneca de Chocolate 2 Minutos",time:2,air:false,desc:"O salva-vidas da tarde sem sujar louca.",ing:["1 ovo","1 colher (sopa) de cacau 100%","2 colheres (sopa) de farinha de aveia","1 colher (sopa) de xilitol","2 colheres (sopa) de leite vegetal","1/2 colher (cha) de fermento"],steps:["Misture tudo diretamente em uma caneca grande com garfo.","Leve ao micro-ondas por 1 minuto e 30 segundos."],tip:"Coloque 1 quadradinho de chocolate 70% no centro da massa antes de assar para recheio derretido."},
-
-  // ALMOCOS E JANTARES
   {id:31,cat:"Almocos e Jantares",name:"Torta Salgada de Liquidificador Sem Gluten",time:30,air:false,desc:"Massa leve e dourada que aceita qualquer recheio.",ing:["3 ovos","1 xicara de agua ou leite vegetal","1/3 xicara de azeite","1 xicara de farinha de arroz","1/2 xicara de polvilho doce","1 colher (cha) de sal","1 colher (sopa) de fermento","Recheio: frango, atum ou legumes refogados"],steps:["Bata os ingredientes da massa no liquidificador, deixando o fermento por ultimo.","Despeje metade em refratario untado, espalhe o recheio e cubra com o restante.","Asse a 180C por 30 minutos ate dourar."],tip:"Polvilhe gergelim ou oregano por cima antes de levar ao forno."},
   {id:32,cat:"Almocos e Jantares",name:"Lasanha Cremosa de Abobrinha",time:25,air:false,desc:"Leve, saborosa e sem massa de trigo.",ing:["2 abobrinhas fatiadas no sentido do comprimento","300 g de carne moida ou frango refogado ao molho de tomate","200 ml de creme de inhame (inhame cozido batido com agua morna, azeite e sal)","Oregano fresco"],steps:["Grelhe rapidamente as fatias de abobrinha para tirar o excesso de agua.","Monte camadas de molho, abobrinha e creme de inhame.","Leve ao forno a 200C por 20 minutos."],tip:"O creme de inhame substitui o molho branco com perfeicao e zero lactose."},
-  {id:33,cat:"Almocos e Jantares",name:"Nhoque Macio de Mandioquinha",time:25,air:false,desc:"Derrete na boca com apenas 3 ingredientes.",ing:["500 g de mandioquinha cozida no vapor e espremida","1/2 xicara de farinha de arroz (aproximadamente)","1 colher (sopa) de azeite","Sal e noz-moscada"],steps:["Misture a mandioquinha ainda quente com sal, azeite e farinha aos poucos ate dar ponto de rolinho.","Corte os nhoques e cozinhe em agua fervente ate subirem.","Sirva com molho de tomate caseiro e manjericao."],tip:"Cozinhar no vapor em vez de na agua evita que a massa absorva umidade demais."},
+  {id:33,cat:"Almocos e Jantares",name:"Nhoque Macio de Mandioquinha",time:25,air:false,desc:"Derrete na boca com apenas 3 ingredientes.",ing:["500 g de mandioquinha cozida no vapor e espremida","1/2 xicara de farinha de arroz","1 colher (sopa) de azeite","Sal e noz-moscada"],steps:["Misture a mandioquinha ainda quente com sal, azeite e farinha aos poucos ate dar ponto de rolinho.","Corte os nhoques e cozinhe em agua fervente ate subirem.","Sirva com molho de tomate caseiro e manjericao."],tip:"Cozinhar no vapor em vez de na agua evita que a massa absorva umidade demais."},
   {id:34,cat:"Almocos e Jantares",name:"Escondidinho Cremoso de Frango com Mandioca",time:30,air:false,desc:"Conforto puro sem creme de leite nem queijo.",ing:["500 g de mandioca cozida sem fiapos","100 ml de leite de coco","1 colher (sopa) de azeite","350 g de frango desfiado bem temperado com tomate e cebola","Sal e salsinha"],steps:["Bata ou amasse a mandioca quente com leite de coco, azeite e sal ate virar pure liso.","Espalhe o frango no fundo de um refratario e cubra com o pure.","Leve ao forno a 200C por 15 minutos para gratinar."],tip:"Pincele um pouquinho de azeite com curcuma sobre o pure para dourar lindo."},
   {id:35,cat:"Almocos e Jantares",name:"Panqueca Verde de Espinafre Sem Trigo",time:12,air:false,desc:"Massa flexivel que nao rasga na hora de enrolar.",ing:["2 ovos","1 punhado de folhas de espinafre","4 colheres (sopa) de goma de tapioca","2 colheres (sopa) de farinha de arroz","100 ml de agua","Sal"],steps:["Bata tudo no liquidificador ate ficar verde vibrante e liso.","Faca discos finos em frigideira antiaderente untada.","Recheie com carne moida, frango ou legumes salteados."],tip:"Rende 5 discos grandes e pode ser congelada ja recheada."},
   {id:36,cat:"Almocos e Jantares",name:"Quiche Sem Massa de Alho-Poro",time:25,air:true,desc:"Pratica, cremosa e perfeita para jantar leve.",ing:["4 ovos","1 talo de alho-poro fatiado e refogado no azeite","150 ml de leite de coco","2 colheres (sopa) de farinha de arroz","Sal, pimenta e noz-moscada"],steps:["Bata os ovos com leite de coco, farinha e temperos.","Misture o alho-poro refogado e despeje em forma untada.","Asse a 180C por 25 minutos (ou 18 min na Airfryer a 160C)."],tip:"Voce pode acrescentar tomatinhos cereja por cima antes de assar."}
 ];
 
 const PLAN = [
-  {d:"Dia 1",c:"Pao de Frigideira 5 min",a:"Escondidinho de Mandioca",l:"Bolinho de Caneca 2 min",s:"Mousse de Chocolate 5 min"},
-  {d:"Dia 2",c:"Panqueca de Aveia",a:"Lasanha de Abobrinha",l:"Pao de Queijo Zero",s:"Sorvete de Banana e Cacau"},
-  {d:"Dia 3",c:"Crepioca de Frango",a:"Torta Salgada Sem Gluten",l:"Bolo de Banana",s:"Brigadeiro de Colher Zero"},
-  {d:"Dia 4",c:"Pao Caseiro Fofinho",a:"Nhoque de Mandioquinha",l:"Muffin Salgado",s:"Torta de Limao Sem Forno"},
-  {d:"Dia 5",c:"Mingau de Maca e Canela",a:"Quiche de Alho-Poro",l:"Cookies na Airfryer",s:"Pudim de Coco Zero"},
-  {d:"Dia 6",c:"Waffle de Banana e Cacau",a:"Panqueca Verde de Espinafre",l:"Coxinha na Airfryer",s:"Bolo Gelado de Coco"},
-  {d:"Dia 7",c:"Bisnaguinha de Inhame",a:"Pizza Crocante Sem Trigo",l:"Bolo de Cenoura Zero",s:"Pave Leve de Amendoim"},
-  {d:"Dia 8",c:"Pao de Micro-ondas 2 min",a:"Torta Salgada Sem Gluten",l:"Bolo de Chocolate 10 min",s:"Brigadeiro de Colher Zero"},
-  {d:"Dia 9",c:"Focaccia de Alecrim",a:"Escondidinho de Mandioca",l:"Empadinha de Frango Airfryer",s:"Sorvete de Banana e Cacau"},
-  {d:"Dia 10",c:"Panqueca de Aveia",a:"Quiche de Alho-Poro",l:"Bolinho de Chuva Airfryer",s:"Mousse de Chocolate 5 min"},
-  {d:"Dia 11",c:"Pao Caseiro Fofinho",a:"Lasanha de Abobrinha",l:"Chips de Batata-Doce",s:"Torta de Limao Sem Forno"},
-  {d:"Dia 12",c:"Crepioca de Frango",a:"Nhoque de Mandioquinha",l:"Bolo de Fuba Cremoso",s:"Pudim de Coco Zero"},
-  {d:"Dia 13",c:"Waffle de Banana e Cacau",a:"Panqueca Verde de Espinafre",l:"Pao de Queijo Zero",s:"Bolo Gelado de Coco"},
-  {d:"Dia 14",c:"Pao de Frigideira 5 min",a:"Pizza Crocante Sem Trigo",l:"Bolo de Laranja Umido",s:"Pave Leve de Amendoim"}
+  {d:"Dia 1",c:[8,"Pao de Frigideira 5m"],a:[34,"Escondidinho Mandioca"],l:[30,"Bolinho de Caneca"],s:[13,"Mousse com Morango"]},
+  {d:"Dia 2",c:[25,"Panqueca de Aveia"],a:[32,"Lasanha Abobrinha"],l:[9,"Pao de Queijo Zero"],s:[17,"Sorvete de Banana"]},
+  {d:"Dia 3",c:[26,"Crepioca de Frango"],a:[31,"Torta Salgada Zero"],l:[3,"Bolo de Banana"],s:[16,"Brigadeiro Zero 5m"]},
+  {d:"Dia 4",c:[7,"Pao Caseiro Fofinho"],a:[33,"Nhoque Mandioquinha"],l:[28,"Muffin Salgado"],s:[15,"Torta de Limao"]},
+  {d:"Dia 5",c:[29,"Mingau de Maca"],a:[36,"Quiche Alho-Poro"],l:[21,"Cookies Airfryer"],s:[14,"Pudim de Coco Zero"]},
+  {d:"Dia 6",c:[27,"Waffle de Cacau"],a:[35,"Panqueca Espinafre"],l:[20,"Coxinha Airfryer"],s:[5,"Bolo Gelado Coco"]},
+  {d:"Dia 7",c:[10,"Bisnaguinha Inhame"],a:[19,"Pizza Crocante"],l:[2,"Bolo de Cenoura"],s:[18,"Pave de Amendoim"]},
+  {d:"Dia 8",c:[11,"Pao Micro-ondas 2m"],a:[31,"Torta Salgada Zero"],l:[1,"Bolo Chocolate 10m"],s:[16,"Brigadeiro Zero 5m"]},
+  {d:"Dia 9",c:[12,"Focaccia Alecrim"],a:[34,"Escondidinho Mandioca"],l:[22,"Empadinha Frango"],s:[17,"Sorvete de Banana"]},
+  {d:"Dia 10",c:[25,"Panqueca de Aveia"],a:[36,"Quiche Alho-Poro"],l:[23,"Bolinho de Chuva"],s:[13,"Mousse com Morango"]},
+  {d:"Dia 11",c:[7,"Pao Caseiro Fofinho"],a:[32,"Lasanha Abobrinha"],l:[24,"Chips Batata-Doce"],s:[15,"Torta de Limao"]},
+  {d:"Dia 12",c:[26,"Crepioca de Frango"],a:[33,"Nhoque Mandioquinha"],l:[4,"Bolo Fuba Cremoso"],s:[14,"Pudim de Coco Zero"]},
+  {d:"Dia 13",c:[27,"Waffle de Cacau"],a:[35,"Panqueca Espinafre"],l:[9,"Pao de Queijo Zero"],s:[5,"Bolo Gelado Coco"]},
+  {d:"Dia 14",c:[8,"Pao de Frigideira 5m"],a:[19,"Pizza Crocante"],l:[6,"Bolo de Laranja"],s:[18,"Pave de Amendoim"]}
+];
+
+const SUBS_DATA = [
+  {title:"Farinhas Sem Gluten",items:[
+    ["Mix base para bolos fofinhos","2 partes de farinha de arroz + 1 parte de polvilho doce (evita esfarelar)."],
+    ["Para paes macios que nao quebram","Adicione 1 colher (cha) de psyllium a cada xicara de farinha sem gluten."],
+    ["Para panquecas e waffles","Farinha de aveia sem gluten substitui o trigo na proporcao 1:1."]
+  ]},
+  {title:"Adocantes Naturais Zero",items:[
+    ["Xilitol ou Eritritol","Mesma medida do acucar comum (1:1) em bolos, mousses e brigadeiros."],
+    ["Banana bem madura","1 banana amassada substitui 3 colheres (sopa) de acucar em bolos e panquecas."],
+    ["Tamaras ou ameixas secas","Fervidas e batidas viram calda caramelo natural para pudim zero."]
+  ]},
+  {title:"Leites e Cremes Sem Lactose",items:[
+    ["Leite de coco diluido","Metade leite de coco + metade agua: substitui leite de vaca 1:1 em bolos."],
+    ["Creme de inhame","Inhame cozido batido com agua morna, azeite e sal substitui molho branco."],
+    ["Creme de coco gelado","Deixe a lata na geladeira 12h e use a parte firme de cima no lugar de creme de leite."]
+  ]},
+  {title:"Gorduras e Liga",items:[
+    ["Oleo de coco ou azeite suave","Substitui manteiga derretida na proporcao 3/4 de xicara para cada 1 xicara."],
+    ["Pasta de amendoim integral","Da cremosidade e liga em cookies, brownies e recheios sem precisar de manteiga."],
+    ["Ovo de linhaca (opcional vegano)","1 colher (sopa) de linhaca moida + 3 colheres de agua morna descansada 5 min."]
+  ]}
 ];
 
 const CATS = ["Todas", ...new Set(RECIPES.map(r => r.cat))];
@@ -243,10 +356,13 @@ let state = {
   shop: JSON.parse(localStorage.getItem('clz_shop') || '[]')
 };
 
+function getImg(r) { return SPECIAL_IMG[r.id] || IMG_MAP[r.cat] || "/assets/bolo-chocolate-caseiro.jpg"; }
+
 function save() {
   localStorage.setItem('clz_favs', JSON.stringify(state.favs));
   localStorage.setItem('clz_shop', JSON.stringify(state.shop));
   document.getElementById('listCount').textContent = state.shop.length;
+  document.getElementById('navListCount').textContent = state.shop.length;
 }
 
 function toggleFlag(k) {
@@ -287,18 +403,20 @@ function render() {
   document.getElementById('grid').innerHTML = list.map(r => {
     const isFav = state.favs.includes(r.id);
     return `<article class="card" onclick="openRecipe(${r.id})">
-      <div>
-        <div class="card-top">
-          <span class="cat-tag">${r.cat}</span>
-          <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(event,${r.id})" title="Favoritar">&#9733;</button>
-        </div>
-        <h3 style="margin-top:8px">${r.name}</h3>
-        <p style="margin-top:4px">${r.desc}</p>
+      <div class="card-img-wrap">
+        <img src="${getImg(r)}" alt="${r.name}" loading="lazy">
+        <span class="time-pill">${r.time} min</span>
+        ${r.air ? '<span class="air-pill">Airfryer</span>' : ''}
+        <button class="fav-btn ${isFav?'on':''}" onclick="toggleFav(event,${r.id})" title="Favoritar">&#9733;</button>
       </div>
-      <div class="meta">
-        <span>${r.time} min</span>
-        ${r.air ? '<span>Airfryer</span>' : ''}
-        <span>${r.ing.length} ingredientes</span>
+      <div class="card-body">
+        <span class="cat-tag">${r.cat}</span>
+        <h3>${r.name}</h3>
+        <p>${r.desc}</p>
+        <div class="card-foot">
+          <span>${r.ing.length} ingredientes</span>
+          <span>Ver receita →</span>
+        </div>
       </div>
     </article>`;
   }).join('') || '<p style="color:var(--muted)">Nenhuma receita com esse filtro. Tente outro ingrediente.</p>';
@@ -306,17 +424,26 @@ function render() {
 
 function openRecipe(id) {
   const r = RECIPES.find(x => x.id === id);
+  if (!r) return;
   document.getElementById('recBody').innerHTML = `
-    <button class="close-x" onclick="closeModal('recModal')">x</button>
-    <span class="cat-tag">${r.cat}</span>
-    <h2>${r.name}</h2>
-    <p style="color:var(--muted);font-size:0.92rem">${r.desc} (${r.time} min)</p>
-    <div class="section-title">Ingredientes</div>
-    <ul class="check-list">${r.ing.map(i => `<li><input type="checkbox"><span>${i}</span></li>`).join('')}</ul>
-    <div class="section-title">Modo de preparo</div>
-    <ul class="check-list">${r.steps.map((s,idx) => `<li><input type="checkbox"><span><strong>${idx+1}.</strong> ${s}</span></li>`).join('')}</ul>
-    <div class="tip-box"><strong>Dica da cozinha:</strong> ${r.tip}</div>
-    <button class="btn-primary" onclick="addIngredients(${r.id})">+ Adicionar ingredientes na Lista de Compras</button>
+    <div class="modal-banner">
+      <img src="${getImg(r)}" alt="${r.name}">
+      <button class="close-x" onclick="closeModal('recModal')">x</button>
+    </div>
+    <div class="modal-pad">
+      <span class="cat-tag">${r.cat} • ${r.time} min${r.air ? ' • Airfryer' : ''}</span>
+      <h2>${r.name}</h2>
+      <p style="color:var(--muted);font-size:0.92rem">${r.desc}</p>
+      <div class="section-title">Ingredientes (${r.ing.length})</div>
+      <ul class="check-list">${r.ing.map(i => `<li><input type="checkbox"><span>${i}</span></li>`).join('')}</ul>
+      <div class="section-title">Modo de preparo</div>
+      <ul class="check-list">${r.steps.map((s,idx) => `<li><input type="checkbox"><span><strong>${idx+1}.</strong> ${s}</span></li>`).join('')}</ul>
+      <div class="tip-box"><strong>Dica da cozinha:</strong> ${r.tip}</div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="addIngredients(${r.id})">+ Lista de Compras</button>
+        <button class="btn-secondary" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
   `;
   document.getElementById('recModal').classList.add('open');
 }
@@ -330,9 +457,9 @@ function addIngredients(id) {
 
 function openList() {
   const ul = document.getElementById('shopList');
-  ul.innerHTML = state.shop.length ? state.shop.map((item, i) =>
+  ul.innerHTML = state.shop.length ? state.shop.map(item =>
     `<li><input type="checkbox"><span>${item}</span></li>`
-  ).join('') : '<li style="color:var(--muted)">Sua lista esta vazia. Abra qualquer receita e clique em "+ Adicionar ingredientes".</li>';
+  ).join('') : '<li style="color:var(--muted)">Sua lista esta vazia. Abra qualquer receita e clique em "+ Lista de Compras".</li>';
   document.getElementById('listModal').classList.add('open');
 }
 
@@ -348,17 +475,28 @@ function closeModal(id) { document.getElementById(id).classList.remove('open'); 
 function switchView(v) {
   document.getElementById('viewRecipes').style.display = v==='recipes' ? 'block' : 'none';
   document.getElementById('viewPlan').style.display = v==='plan' ? 'block' : 'none';
+  document.getElementById('viewSubs').style.display = v==='subs' ? 'block' : 'none';
+  document.getElementById('searchWrap').style.display = v==='recipes' ? 'block' : 'none';
   document.getElementById('navRec').classList.toggle('active', v==='recipes');
   document.getElementById('navPlan').classList.toggle('active', v==='plan');
+  document.getElementById('navSubs').classList.toggle('active', v==='subs');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 document.getElementById('planGrid').innerHTML = PLAN.map(p => `
   <div class="plan-card">
-    <h4>${p.d}</h4>
-    <div><strong>Cafe:</strong> ${p.c}</div>
-    <div><strong>Almoco/Jantar:</strong> ${p.a}</div>
-    <div><strong>Lanche:</strong> ${p.l}</div>
-    <div><strong>Sobremesa:</strong> ${p.s}</div>
+    <span class="plan-day">${p.d}</span>
+    <div class="plan-row"><span>Cafe</span><button onclick="openRecipe(${p.c[0]})">${p.c[1]}</button></div>
+    <div class="plan-row"><span>Almoco/Jantar</span><button onclick="openRecipe(${p.a[0]})">${p.a[1]}</button></div>
+    <div class="plan-row"><span>Lanche</span><button onclick="openRecipe(${p.l[0]})">${p.l[1]}</button></div>
+    <div class="plan-row"><span>Sobremesa</span><button onclick="openRecipe(${p.s[0]})">${p.s[1]}</button></div>
+  </div>
+`).join('');
+
+document.getElementById('subsGrid').innerHTML = SUBS_DATA.map(s => `
+  <div class="sub-card">
+    <h3>${s.title}</h3>
+    ${s.items.map(it => `<div class="sub-item"><strong>${it[0]}</strong>${it[1]}</div>`).join('')}
   </div>
 `).join('');
 
