@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozinha Leve Zero — App de Receitas Sem Acucar, Sem Gluten e Sem Lactose</title>
+<meta name="description" content="Coma bolo fofinho, pao caseiro macio e sobremesas deliciosas sem acucar, sem gluten e sem lactose. App Web interativo no celular com pagamento unico.">
+<meta property="og:title" content="Cozinha Leve Zero — App Interativo de Receitas Zero">
+<meta property="og:description" content="Bolos fofinhos, paes caseiros macios e sobremesas sem acucar, sem gluten e sem lactose prontas em ate 15 minutos. Pagamento unico sem mensalidade.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/bolo-chocolate-caseiro.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- META_PIXEL_HERE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --bg: #FAFAF9;
+    --sage-bg: #E3EFE6;
+    --cream-bg: #FFF7ED;
+    --emerald: #064E3B;
+    --emerald-deep: #04372A;
+    --ink: #1F1714;
+    --muted: #5C504A;
+    --accent: #B85C38;
+    --cta: #16A34A;
+    --cta-dark: #15803D;
+    --border: #E7DFD6;
+    --shadow: 0 12px 32px rgba(24,18,14,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 78px; }
+  .topbar { background: #1B1310; color: #FDF8F3; text-align: center; padding: 10px 14px; font-size: 0.82rem; font-weight: 600; }
+  .topbar strong { color: #FCD34D; }
+  .sec { padding: 44px 18px; }
+  .sec-white { background: var(--white); }
+  .sec-bg { background: var(--bg); }
+  .sec-sage { background: var(--sage-bg); }
+  .sec-cream { background: var(--cream-bg); }
+  .sec-emerald { background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%); color: #fff; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .pill { display: inline-block; background: #DCFCE7; color: #14532D; font-weight: 800; font-size: 0.74rem; padding: 5px 12px; border-radius: 99px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+  .pill-amber { background: #FEF3C7; color: #92400E; }
+  h1 { font-family: 'Fraunces', serif; font-size: clamp(1.9rem, 5.2vw, 2.85rem); line-height: 1.13; margin-bottom: 14px; letter-spacing: -0.015em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  h2 { font-family: 'Fraunces', serif; font-size: clamp(1.5rem, 4.2vw, 2.15rem); line-height: 1.18; margin-bottom: 10px; text-align: center; }
+  .lead { font-size: 1.04rem; color: var(--muted); max-width: 650px; margin: 0 auto 22px; }
+  .sub { text-align: center; color: var(--muted); font-size: 0.96rem; max-width: 600px; margin: 0 auto 24px; }
+
+  .hero-media { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin: 22px 0; align-items: stretch; }
+  @media (max-width: 620px) { .hero-media { grid-template-columns: 1fr; } }
+  .video-card { position: relative; border-radius: 18px; overflow: hidden; background: #140E0C; border: 1px solid var(--border); box-shadow: 0 16px 38px rgba(24,18,14,0.14); aspect-ratio: 9/12; max-height: 440px; width: 100%; }
+  .video-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sound-btn { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(20,14,12,0.8); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .side-photos { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .side-photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } }
+  .side-photo { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .side-photo img { width: 100%; height: 100%; min-height: 170px; object-fit: cover; display: block; }
+  .side-photo span { position: absolute; bottom: 8px; left: 8px; background: rgba(255,255,255,0.94); color: var(--ink); font-size: 0.74rem; font-weight: 800; padding: 4px 9px; border-radius: 8px; }
+
+  .btn-cta { display: block; width: 100%; max-width: 520px; margin: 0 auto; text-align: center; text-decoration: none; background: var(--cta); color: #fff; font-weight: 800; font-size: 1.06rem; padding: 18px 22px; border-radius: 14px; box-shadow: 0 12px 28px rgba(22,163,74,0.32); transition: transform 0.15s, background 0.15s; border: none; cursor: pointer; }
+  .btn-cta:hover { background: var(--cta-dark); transform: translateY(-2px); }
+  .btn-dark { display: block; width: 100%; text-align: center; text-decoration: none; background: #1F1714; color: #fff; font-weight: 800; font-size: 0.98rem; padding: 15px 18px; border-radius: 12px; }
+  .btn-dark:hover { background: #372923; }
+  .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+  .ben-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .ben-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 0.86rem; font-weight: 600; box-shadow: var(--shadow); }
+  .ben-item span { display: block; color: var(--accent); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+
+  .dish-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .dish-card { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid rgba(6,78,59,0.12); box-shadow: 0 8px 20px rgba(6,78,59,0.06); display: flex; flex-direction: column; }
+  .dish-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .dish-body { padding: 14px; flex: 1; }
+  .dish-body .tag { display: inline-block; font-size: 0.68rem; font-weight: 800; color: #065F46; background: #D1FAE5; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+  .dish-body h3 { font-family: 'Fraunces', serif; font-size: 1.02rem; margin-bottom: 4px; }
+  .dish-body p { font-size: 0.82rem; color: var(--muted); }
+
+  .demo-box { background: var(--white); border: 2px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: 0 16px 40px rgba(24,18,14,0.08); }
+  .demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .demo-tab { flex: 1; min-width: 130px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-weight: 700; font-size: 0.84rem; cursor: pointer; color: var(--ink); }
+  .demo-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .demo-panel { background: var(--bg); border-radius: 14px; padding: 16px; }
+  .demo-panel h3 { font-family: 'Fraunces', serif; font-size: 1.18rem; margin-bottom: 4px; }
+  .demo-checks { list-style: none; display: grid; gap: 7px; margin: 12px 0; }
+  .demo-checks li { display: flex; align-items: center; gap: 9px; background: #fff; padding: 9px 11px; border-radius: 9px; font-size: 0.87rem; border: 1px solid var(--border); }
+  .demo-checks input { width: 17px; height: 17px; accent-color: var(--cta); }
+
+  .cat-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 18px 0 24px; }
+  .cat-pill { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 700; }
+  .cat-pill small { color: var(--accent); font-weight: 800; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .compare { grid-template-columns: 1fr; } }
+  .cmp { border-radius: 18px; padding: 20px; border: 1px solid var(--border); }
+  .cmp-old { background: #F4EFEA; color: #6B5D56; }
+  .cmp-new { background: #fff; border: 2px solid var(--cta); box-shadow: 0 12px 28px rgba(22,163,74,0.12); }
+  .cmp h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; margin-bottom: 10px; }
+  .cmp ul { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; }
+
+  .for-who { display: grid; gap: 10px; max-width: 660px; margin: 0 auto; }
+  .for-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; font-size: 0.93rem; font-weight: 600; display: flex; gap: 10px; }
+  .for-item b { color: var(--cta); font-weight: 900; }
+
+  .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .bonus-card { background: var(--white); border: 1.5px solid #F3D9B8; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .bonus-tag { font-size: 0.72rem; font-weight: 800; color: #9A3412; background: #FFEDD5; padding: 3px 9px; border-radius: 99px; display: inline-block; }
+  .bonus-card h3 { font-family: 'Fraunces', serif; font-size: 1.08rem; margin-top: 6px; }
+  .bonus-card p { font-size: 0.85rem; color: var(--muted); }
+  .bonus-price { font-size: 0.84rem; font-weight: 800; color: var(--cta); border-top: 1px dashed var(--border); padding-top: 8px; }
+  .bonus-price del { color: #9C8E86; margin-right: 6px; font-weight: 500; }
+
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; margin-top: 24px; }
+  @media (max-width: 650px) { .pricing { grid-template-columns: 1fr; } }
+  .p-card { background: var(--white); color: var(--ink); border-radius: 22px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid rgba(255,255,255,0.2); }
+  .p-card.best { border: 3px solid #FACC15; position: relative; box-shadow: 0 22px 48px rgba(0,0,0,0.28); }
+  .ribbon { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FACC15; color: #1F1714; font-size: 0.76rem; font-weight: 900; padding: 5px 16px; border-radius: 99px; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .p-old { text-decoration: line-through; color: #8C7D74; font-size: 0.92rem; }
+  .p-now { font-family: 'Fraunces', serif; font-size: 2.6rem; font-weight: 800; line-height: 1.08; margin: 4px 0; }
+  .p-list { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; margin: 16px 0 22px; }
+
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; text-align: center; }
+  .rec-item { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px 12px; }
+  .rec-item strong { display: block; font-size: 0.94rem; margin-bottom: 3px; }
+  .rec-item span { font-size: 0.8rem; color: var(--muted); }
+  .guarantee-box { background: var(--white); border: 2px solid #BBF7D0; border-radius: 20px; padding: 26px 20px; text-align: center; box-shadow: var(--shadow); }
+  .faq { display: grid; gap: 10px; }
+  details { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  summary { font-weight: 700; cursor: pointer; font-size: 0.94rem; }
+  details p { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
+
+  .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: center; gap: 12px; transform: translateY(100%); transition: transform 0.25s ease; }
+  .sticky-bar.show { transform: translateY(0); }
+  .sticky-info { font-size: 0.8rem; line-height: 1.2; }
+  .sticky-info strong { display: block; font-size: 0.95rem; color: var(--ink); }
+  .sticky-btn { background: var(--cta); color: #fff; text-decoration: none; font-weight: 800; font-size: 0.86rem; padding: 11px 18px; border-radius: 10px; white-space: nowrap; }
+  footer { text-align: center; padding: 28px 16px 36px; font-size: 0.78rem; color: var(--muted); background: var(--white); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  Condicao promocional valida hoje, <strong id="todayDate"></strong> • Pagamento unico sem mensalidade
+</div>
+
+<section class="sec sec-white" id="hero">
+  <div class="wrap" style="text-align:center">
+    <span class="pill">APP WEB INTERATIVO • ACESSO IMEDIATO NO CELULAR</span>
+    <h1>Coma <em>bolo fofinho, pao caseiro e sobremesas deliciosas</em> sem acucar, sem gluten e sem lactose</h1>
+    <p class="lead">Receitas brasileiras praticas prontas em ate 15 minutos com ingredientes simples de mercado — organizadas em um <strong>App interativo no seu celular</strong> para voce nunca mais passar vontade nem sofrer com PDFs baguncados.</p>
+
+    <div class="hero-media">
+      <div class="video-card">
+        <video id="heroVid" src="/assets/preview_bolo.mp4" autoplay muted loop playsinline poster="/assets/bolo-chocolate-caseiro.jpg"></video>
+        <button class="sound-btn" id="soundBtn" onclick="toggleSound()">Tocar com som — veja a textura real</button>
+      </div>
+      <div class="side-photos">
+        <div class="side-photo">
+          <img src="/assets/pao-caseiro-sem-trigo.jpg" alt="Pao caseiro macio sem gluten">
+          <span>Pao Macio Sem Trigo</span>
+        </div>
+        <div class="side-photo">
+          <img src="/assets/mousse-chocolate-morangos.jpg" alt="Mousse cremosa sem acucar com morangos">
+          <span>Mousse Zero em 5 min</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#planos" class="btn-cta">QUERO ACESSAR O APP AGORA</a>
+    <div class="trust-row">
+      <span>Acesso imediato no celular</span>
+      <span>•</span>
+      <span>Pix ou Cartao (pagamento unico)</span>
+      <span>•</span>
+      <span>Garantia de 15 dias</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-bg">
+  <div class="wrap">
+    <h2>Feito para a cozinha real do dia a dia</h2>
+    <p class="sub">Sem ingredientes caros, sem tecnicas dificeis e sem comida com gosto de dieta.</p>
+    <div class="ben-grid">
+      <div class="ben-item"><span>01. Zero Restricao no Sabor</span>Bolos umidos, paes macios e sobremesas cremosas de verdade</div>
+      <div class="ben-item"><span>02. 100% Zero</span>Sem acucar refinado, sem farinha de trigo e sem lactose</div>
+      <div class="ben-item"><span>03. Rapido (ate 15 min)</span>Filtro exclusivo para receitas expressas de frigideira e Airfryer</div>
+      <div class="ben-item"><span>04. Busca por Ingrediente</span>Digite o que tem na geladeira e o App mostra o que fazer</div>
+      <div class="ben-item"><span>05. Lista de Compras</span>Adicione os ingredientes em 1 toque e copie pro WhatsApp</div>
+      <div class="ben-item"><span>06. Cardapio 14 Dias</span>Combinacoes prontas de cafe, almoco, lanche e sobremesa</div>
+      <div class="ben-item"><span>07. Para Iniciantes</span>Passo a passo numerado com checkboxes que voce marca cozinhando</div>
+      <div class="ben-item"><span>08. Sem Mensalidade</span>Pague uma unica vez e use para sempre no celular ou PC</div>
+    </div>
+    <a href="#planos" class="btn-cta">SIM, QUERO COMER BEM COM MAIS LEVEZA</a>
+  </div>
+</section>
+
+<section class="sec sec-sage">
+  <div class="wrap">
+    <h2>Veja o que voce vai preparar hoje mesmo</h2>
+    <p class="sub">Algumas das 36 receitas brasileiras prontas dentro do App Cozinha Leve Zero:</p>
+    <div class="dish-grid">
+      <div class="dish-card"><img src="/assets/bolo-chocolate-caseiro.jpg" alt="Bolo de Chocolate Fofinho"><div class="dish-body"><span class="tag">10 MIN • DOCE</span><h3>Bolo de Chocolate Fofinho</h3><p>Massa umida de cacau 100% com calda brilhante sem acucar.</p></div></div>
+      <div class="dish-card"><img src="/assets/pao-caseiro-sem-trigo.jpg" alt="Pao Caseiro Macio Sem Gluten"><div class="dish-body"><span class="tag">SEM TRIGO</span><h3>Pao Caseiro Macio</h3><p>Casquinha dourada e miolo fofinho que nao esfarela.</p></div></div>
+      <div class="dish-card"><img src="/assets/mousse-chocolate-morangos.jpg" alt="Mousse de Chocolate com Morango"><div class="dish-body"><span class="tag">5 MIN • ZERO</span><h3>Mousse com Morango</h3><p>Textura aveludada de confeitaria com apenas 4 ingredientes.</p></div></div>
+      <div class="dish-card"><img src="/assets/pizza-airfryer.jpg" alt="Pizza Crocante na Airfryer"><div class="dish-body"><span class="tag">AIRFRYER • 12 MIN</span><h3>Pizza Crocante Sem Trigo</h3><p>Massa fininha pronta em minutos na frigideira ou Airfryer.</p></div></div>
+      <div class="dish-card"><img src="/assets/pao-frigideira.jpg" alt="Pao de Frigideira 5 minutos"><div class="dish-body"><span class="tag">5 MIN • CAFE</span><h3>Pao de Frigideira Express</h3><p>Substitui o pao frances no cafe da manha sem sujeira.</p></div></div>
+      <div class="dish-card"><img src="/assets/pao-de-queijo.jpg" alt="Pao de Queijo Zero Lactose"><div class="dish-body"><span class="tag">AIRFRYER • 15 MIN</span><h3>Pao de Queijo Zero Lactose</h3><p>Dourado por fora e macio por dentro usando batata-doce.</p></div></div>
+      <div class="dish-card"><img src="/assets/lasanha-abobrinha.jpg" alt="Lasanha Cremosa de Abobrinha"><div class="dish-body"><span class="tag">FAMILIA</span><h3>Lasanha de Abobrinha</h3><p>Molho cremoso de inhame sem leite de vaca e zero peso.</p></div></div>
+      <div class="dish-card"><img src="/assets/cookies-crocantes.jpg" alt="Cookies Crocantes de Chocolate"><div class="dish-body"><span class="tag">AIRFRYER • 12 MIN</span><h3>Cookies Crocantes</h3><p>Crocantes por fora, macios por dentro com gotas 70%.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white">
+  <div class="wrap">
+    <div style="text-align:center"><span class="pill">TESTE ANTES DE COMPRAR</span></div>
+    <h2>Experimente o App Cozinha Leve Zero agora</h2>
+    <p class="sub">Toque nas abas abaixo e marque os ingredientes — e exatamente assim que o App funciona no seu celular:</p>
+    <div class="demo-box">
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="showDemo(0,this)">Bolo de Chocolate 10m</button>
+        <button class="demo-tab" onclick="showDemo(1,this)">Pao de Frigideira 5m</button>
+        <button class="demo-tab" onclick="showDemo(2,this)">Mousse Zero 5m</button>
+      </div>
+      <div class="demo-panel" id="demoPanel"></div>
+    </div>
+
+    <div style="margin-top:26px">
+      <h3 style="font-family:'Fraunces',serif;text-align:center;font-size:1.25rem;margin-bottom:8px">Mini-Guia de Substituicoes (Previa do Bonus)</h3>
+      <p style="text-align:center;color:var(--muted);font-size:0.88rem;margin-bottom:14px">Clique no ingrediente que voce quer trocar:</p>
+      <div class="demo-tabs" style="max-width:600px;margin:0 auto 12px">
+        <button class="demo-tab active" onclick="showSub(0,this)">Farinha de Trigo</button>
+        <button class="demo-tab" onclick="showSub(1,this)">Acucar Refinado</button>
+        <button class="demo-tab" onclick="showSub(2,this)">Leite de Vaca</button>
+      </div>
+      <div id="subPanel" style="max-width:600px;margin:0 auto;background:var(--cream-bg);border:1px solid #F3D9B8;border-radius:12px;padding:14px 16px;font-size:0.9rem"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-bg">
+  <div class="wrap">
+    <h2>Tudo organizado por categoria em 1 toque</h2>
+    <p class="sub">Sem ficar procurando pagina por pagina num arquivo PDF travado:</p>
+    <div class="cat-list">
+      <div class="cat-pill"><span>Bolos Fofinhos e Umidos</span><small>6 receitas</small></div>
+      <div class="cat-pill"><span>Paes Caseiros Sem Gluten</span><small>6 receitas</small></div>
+      <div class="cat-pill"><span>Sobremesas Sem Culpa</span><small>6 receitas</small></div>
+      <div class="cat-pill"><span>Airfryer & Praticas</span><small>6 receitas</small></div>
+      <div class="cat-pill"><span>Cafes da Manha & Lanches</span><small>6 receitas</small></div>
+      <div class="cat-pill"><span>Almocos & Jantares Leves</span><small>6 receitas</small></div>
+    </div>
+
+    <div class="compare">
+      <div class="cmp cmp-old">
+        <h3>PDFs comuns vendidos por ai</h3>
+        <ul>
+          <li>- Letra pequena dificil de ler no celular</li>
+          <li>- Sem busca por ingrediente que voce tem em casa</li>
+          <li>- Sem filtro de tempo ou Airfryer</li>
+          <li>- Voce tem que anotar lista de compras no papel</li>
+        </ul>
+      </div>
+      <div class="cmp cmp-new">
+        <h3>App Web Cozinha Leve Zero</h3>
+        <ul>
+          <li>+ Visual limpo feito para usar com 1 mao na cozinha</li>
+          <li>+ <strong>Busca instantanea</strong> por receita ou ingrediente</li>
+          <li>+ <strong>Filtros rapidos:</strong> Ate 15 min, Airfryer e Favoritas</li>
+          <li>+ <strong>Lista de Compras automatica</strong> pronta pro WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-white">
+  <div class="wrap">
+    <h2>O Cozinha Leve Zero e perfeito para voce que:</h2>
+    <p class="sub">Se voce se identifica com pelo menos 2 itens abaixo, vai usar esse App toda semana:</p>
+    <div class="for-who">
+      <div class="for-item"><b>✓</b><span>Quer reduzir acucar, gluten ou lactose sem viver de comida seca e sem graca</span></div>
+      <div class="for-item"><b>✓</b><span>Sente inchaco ou cansaco depois de comer pao tradicional, massas ou doces comuns</span></div>
+      <div class="for-item"><b>✓</b><span>Abre a geladeira e trava sem saber o que preparar de rapido pro cafe ou lanche</span></div>
+      <div class="for-item"><b>✓</b><span>Quer receitas gostosas de verdade que agradam ate o marido e os filhos</span></div>
+      <div class="for-item"><b>✓</b><span>Prefere ingredientes acessiveis que existem em qualquer mercado de bairro</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap">
+    <div style="text-align:center"><span class="pill pill-amber">PRESENTES EXCLUSIVOS NO PLANO COMPLETO</span></div>
+    <h2>Garantindo hoje, voce leva 3 bonus gratis</h2>
+    <p class="sub">Ferramentas praticas integradas direto no seu acesso:</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div><span class="bonus-tag">BONUS 1</span><h3>Gerador de Lista de Compras no WhatsApp</h3><p>Clique nas receitas da semana e o App monta sua lista organizada pronta para levar ao mercado.</p></div>
+        <div class="bonus-price"><del>R$ 29,90</del> GRATIS HOJE</div>
+      </div>
+      <div class="bonus-card">
+        <div><span class="bonus-tag">BONUS 2</span><h3>Cardapio Pratico de 14 Dias</h3><p>Combinacoes prontas de cafe da manha, almoco, lanche e sobremesa para duas semanas inteiras.</p></div>
+        <div class="bonus-price"><del>R$ 39,90</del> GRATIS HOJE</div>
+      </div>
+      <div class="bonus-card">
+        <div><span class="bonus-tag">BONUS 3</span><h3>Modulo Airfryer & 15 Minutos</h3><p>Selecao de receitas expressas para dias corridos sem sujar panela nem perder tempo no fogao.</p></div>
+        <div class="bonus-price"><del>R$ 24,90</del> GRATIS HOJE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-emerald" id="planos">
+  <div class="wrap">
+    <h2 style="color:#fff">Escolha seu plano com pagamento unico</h2>
+    <p class="sub" style="color:#A7F3D0">Sem mensalidade, sem pegadinha. Acesso vitalicio liberado na hora.</p>
+    <div class="pricing">
+      <div class="p-card">
+        <div>
+          <strong style="font-size:1.12rem">Plano Essencial</strong>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:3px">Para comecar hoje com o essencial</p>
+          <div style="margin-top:16px">
+            <div class="p-old">De R$ 67,00 por apenas</div>
+            <div class="p-now">R$ 19,90</div>
+            <div style="font-size:0.8rem;color:var(--muted)">Pagamento unico • Pix ou Cartao</div>
+          </div>
+          <ul class="p-list">
+            <li>✓ Acesso vitalicio ao App Cozinha Leve Zero</li>
+            <li>✓ Todas as 36 receitas doces e salgadas Zero</li>
+            <li>✓ Busca por ingrediente e aba Favoritas</li>
+            <li>✓ Garantia incondicional de 15 dias</li>
+          </ul>
+        </div>
+        <a href="https://pay.hotmart.com/T108797567S" target="_blank" rel="noopener noreferrer" class="btn-dark" id="btn-checkout-essencial">COMPRAR PLANO ESSENCIAL</a>
+      </div>
+
+      <div class="p-card best">
+        <span class="ribbon">MAIS VENDIDO • MELHOR CUSTO-BENEFICIO</span>
+        <div>
+          <strong style="font-size:1.18rem;color:#065F46">Plano Completo + 3 Bonus</strong>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:3px">Experiencia completa com todas as ferramentas</p>
+          <div style="margin-top:16px">
+            <div class="p-old">De R$ 147,00 por apenas</div>
+            <div class="p-now" style="color:#16A34A">R$ 29,90</div>
+            <div style="font-size:0.8rem;color:var(--muted)">Pagamento unico • Pix ou Cartao</div>
+          </div>
+          <ul class="p-list">
+            <li>✓ <strong>Tudo do Plano Essencial</strong></li>
+            <li>✓ <strong>Bonus 1:</strong> Gerador de Lista de Compras no WhatsApp</li>
+            <li>✓ <strong>Bonus 2:</strong> Cardapio Pratico de 14 Dias integrado</li>
+            <li>✓ <strong>Bonus 3:</strong> Modulo Airfryer & 15 Minutos</li>
+            <li>✓ Atualizacoes futuras de novas receitas gratis</li>
+            <li>✓ Garantia incondicional de 15 dias</li>
+          </ul>
+        </div>
+        <a href="https://pay.hotmart.com/T108797567S" target="_blank" rel="noopener noreferrer" class="btn-cta" id="btn-checkout-completo">QUERO O PLANO COMPLETO</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:#D1FAE5;font-size:0.82rem;margin-top:18px">Acesso imediato apos a confirmacao • Condicao valida hoje (<span id="todayDate2"></span>)</p>
+  </div>
+</section>
+
+<section class="sec sec-white">
+  <div class="wrap">
+    <div class="guarantee-box">
+      <span class="pill">RISCO ZERO</span>
+      <h2 style="font-size:1.55rem">Garantia Incondicional de 15 Dias</h2>
+      <p style="color:var(--muted);font-size:0.94rem;max-width:560px;margin:8px auto 18px">Teste o App e prepare as receitas na sua cozinha. Se dentro de 15 dias voce achar que nao valeu muito mais do que pagou, devolvemos 100% do seu dinheiro sem perguntas.</p>
+      <a href="#planos" class="btn-cta" style="max-width:380px">QUERO TESTAR SEM RISCO</a>
+    </div>
+
+    <h2 style="margin-top:38px">Como voce recebe seu acesso</h2>
+    <p class="sub">Liberado em segundos logo apos o pagamento:</p>
+    <div class="rec-grid">
+      <div class="rec-item"><strong>No Celular</strong><span>Abre direto no navegador, sem ocupar memoria</span></div>
+      <div class="rec-item"><strong>No Computador</strong><span>Tela ampla para cozinhar acompanhando</span></div>
+      <div class="rec-item"><strong>Envio Imediato</strong><span>Link direto no seu e-mail apos Pix ou Cartao</span></div>
+      <div class="rec-item"><strong>Acesso Vitalicio</strong><span>Pague uma unica vez, sem renovacao automatica</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream">
+  <div class="wrap">
+    <h2>Duvidas Frequentes</h2>
+    <p class="sub">Tudo o que voce precisa saber antes de garantir seu acesso:</p>
+    <div class="faq">
+      <details><summary>As receitas ficam gostosas de verdade ou tem gosto de dieta?</summary><p>Foram pensadas justamente para manter textura macia, umidade e sabor de comida caseira de verdade — bolos fofinhos, paes que nao esfarelam e sobremesas cremosas.</p></details>
+      <details><summary>Preciso comprar ingredientes caros ou dificeis de achar?</summary><p>Nao. A base usa itens simples de mercado de bairro: ovos, banana, aveia, farinha de arroz, polvilho, cacau 100%, leite de coco e legumes comuns.</p></details>
+      <details><summary>Preciso baixar algum aplicativo pesado no celular?</summary><p>Nao. O Cozinha Leve Zero e um App Web leve que abre instantaneamente no navegador do Android, iPhone ou computador.</p></details>
+      <details><summary>As receitas servem para a familia toda?</summary><p>Sim. Criancas e adultos que nao tem restricao comem sem nem perceber que nao tem acucar refinado, trigo ou lactose.</p></details>
+      <details><summary>Nao tenho muita pratica na cozinha. Consigo fazer?</summary><p>Sim. Cada receita tem ingredientes com medidas caseiras (colheres e xicaras), passo a passo curto com checkboxes e dica pratica no final.</p></details>
+      <details><summary>Como vou receber o acesso depois de pagar?</summary><p>No Pix ou cartao de credito, o link de acesso e enviado automaticamente para o seu e-mail em menos de 1 minuto.</p></details>
+      <details><summary>Tem alguma mensalidade ou cobranca escondida?</summary><p>Nenhuma. E pagamento unico (R$ 19,90 no Essencial ou R$ 29,90 no Completo) com acesso vitalicio.</p></details>
+      <details><summary>E se eu comprar e nao gostar?</summary><p>Voce tem 15 dias completos de garantia incondicional. Basta pedir o reembolso dentro do prazo que devolvemos 100% do valor.</p></details>
+    </div>
+    <div style="margin-top:24px"><a href="#planos" class="btn-cta">VER OFERTA E GARANTIR ACESSO</a></div>
+  </div>
+</section>
+
+<footer>
+  <strong>Cozinha Leve Zero</strong> • Material culinario educativo. Este produto nao substitui orientacao medica ou nutricional.<br>
+  © 2026 Todos os direitos reservados.
+</footer>
+
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-info"><strong>Cozinha Leve Zero</strong>A partir de R$ 19,90 (unico)</div>
+  <a href="#planos" class="sticky-btn">VER PLANOS</a>
+</div>
+
+<script>
+const todayStr = new Date().toLocaleDateString('pt-BR');
+document.getElementById('todayDate').textContent = todayStr;
+document.getElementById('todayDate2').textContent = todayStr;
+
+function toggleSound() {
+  const v = document.getElementById('heroVid');
+  const b = document.getElementById('soundBtn');
+  v.muted = !v.muted;
+  if (!v.muted) { v.currentTime = 0; v.play(); b.textContent = 'Som ligado — toque para silenciar'; }
+  else { b.textContent = 'Tocar com som — veja a textura real'; }
+}
+
+const DEMOS = [
+  { t: "Bolo de Chocolate Fofinho (10 min)", s: "Sem acucar, sem trigo e sem lactose — fica super umido.", items: ["3 ovos + 3 colheres (sopa) de cacau 100%", "4 colheres (sopa) de farinha de aveia sem gluten", "3 colheres (sopa) de xilitol + 100 ml de leite de coco", "1 colher (cha) de fermento — asse ou faca em 3 min no micro-ondas"] },
+  { t: "Pao Caseiro de Frigideira (5 min)", s: "Substitui o pao frances no cafe da manha sem sujeira.", items: ["1 ovo + 2 colheres (sopa) de farinha de arroz ou aveia", "1 colher (sopa) de polvilho doce + 2 colheres de agua", "1 pitada de sal + 1/2 colher (cha) de fermento", "Doure 2 min de cada lado em fogo baixo tampado"] },
+  { t: "Mousse de Chocolate com Morango (5 min)", s: "Textura cremosa de confeitaria com apenas 4 ingredientes.", items: ["200 ml de creme de coco bem gelado", "3 colheres (sopa) de cacau 100% + 3 colheres de xilitol", "1 colher (cha) de extrato de baunilha", "Bata 1 minuto e monte em tacinhas com morangos frescos"] }
+];
+function showDemo(i, btn) {
+  if (btn) btn.parentElement.querySelectorAll('.demo-tab').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const m = DEMOS[i];
+  document.getElementById('demoPanel').innerHTML = `<h3>${m.t}</h3><p style="font-size:0.86rem;color:var(--muted)">${m.s}</p><ul class="demo-checks">${m.items.map(it => `<li><input type="checkbox"><span>${it}</span></li>`).join('')}</ul><div style="font-size:0.8rem;color:#15803D;font-weight:700">+ Passo a passo completo e botao "Copiar Lista no WhatsApp" liberados no App</div>`;
+}
+const SUBS = [
+  "<strong>Troque Farinha de Trigo por:</strong> 2 partes de farinha de arroz + 1 parte de polvilho doce (da leveza e evita que o bolo ou pao fique seco e esfarelando).",
+  "<strong>Troque Acucar Refinado por:</strong> Xilitol ou eritritol na proporcao 1:1 para bolos e mousses — ou banana bem madura amassada para adocar naturalmente sem adocante.",
+  "<strong>Troque Leite de Vaca por:</strong> Leite de coco diluido (metade leite de coco, metade agua) para bolos e cremes — traz cremosidade rica e zero lactose."
+];
+function showSub(i, btn) {
+  if (btn) btn.parentElement.querySelectorAll('.demo-tab').forEach(x => x.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('subPanel').innerHTML = SUBS[i];
+}
+showDemo(0); showSub(0);
+window.addEventListener('scroll', () => { document.getElementById('stickyBar').classList.toggle('show', window.scrollY > 520); });
+</script>
+</body>
+</html>
