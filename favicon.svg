@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <!-- Chef hat silhouette -->
+  <path d="M21 37c-5.2 0-9-3.7-9-8.5 0-4.3 3.1-7.8 7.3-8.4C20.8 14.8 25.9 11 32 11s11.2 3.8 12.7 9.1c4.2.6 7.3 4.1 7.3 8.4 0 4.8-3.8 8.5-9 8.5v7a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4v-7z" fill="#FFFFFF"/>
+  <!-- Hat band accent -->
+  <rect x="21" y="39" width="22" height="3.2" rx="1.6" fill="#A7F3D0"/>
+  <!-- Golden healthy leaf badge -->
+  <path d="M46 40c-6.5 0-11 4.5-11 11 6.5 0 11-4.5 11-11z" fill="url(#leaf)" stroke="#047857" stroke-width="2" stroke-linejoin="round"/>
+</svg>
