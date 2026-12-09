@@ -28,7 +28,10 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=745450161634751&ev=PageView&noscript=1" /></noscript>
 <!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/assets/bolo-chocolate-caseiro.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --white: #FFFFFF;
@@ -67,8 +70,12 @@ fbq('track', 'PageView');
 
   .hero-media { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin: 22px 0; align-items: stretch; }
   @media (max-width: 620px) { .hero-media { grid-template-columns: 1fr; } }
-  .video-card { position: relative; border-radius: 18px; overflow: hidden; background: #140E0C; border: 1px solid var(--border); box-shadow: 0 16px 38px rgba(24,18,14,0.14); aspect-ratio: 9/12; max-height: 440px; width: 100%; }
-  .video-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-card { position: relative; border-radius: 18px; overflow: hidden; background: #140E0C; border: 1px solid var(--border); box-shadow: 0 16px 38px rgba(24,18,14,0.14); aspect-ratio: 4/3; max-height: 360px; width: 100%; }
+  .video-card video, .video-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-price-box { background: #F0FDF4; border: 1.5px solid #86EFAC; border-radius: 14px; padding: 12px 16px; max-width: 520px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; }
+  .hero-price-old { text-decoration: line-through; color: #6B7280; font-size: 0.86rem; font-weight: 600; }
+  .hero-price-now { font-family: 'Fraunces', serif; color: #15803D; font-size: 1.55rem; font-weight: 800; line-height: 1; }
+  .hero-price-sub { font-size: 0.78rem; color: #065F46; font-weight: 700; width: 100%; }
   .sound-btn { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(20,14,12,0.8); backdrop-filter: blur(8px); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
   .side-photos { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
   @media (max-width: 620px) { .side-photos { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } }
@@ -160,72 +167,79 @@ fbq('track', 'PageView');
   Condição promocional válida hoje, <strong id="todayDate"></strong> • Pagamento único sem mensalidade • Acesso imediato no Pix
 </div>
 
-<section class="sec sec-white" id="hero">
+<section class="sec sec-white" id="hero" style="padding-top:26px;padding-bottom:34px">
   <div class="wrap" style="text-align:center">
-    <span class="pill">APP WEB INTERATIVO • ACESSO IMEDIATO NO CELULAR</span>
-    <h1>Coma <em>bolo fofinho, pao caseiro e sobremesas deliciosas</em> sem acucar, sem gluten e sem lactose</h1>
-    <p class="lead">Receitas brasileiras praticas prontas em ate 15 minutos com ingredientes simples de mercado — organizadas em um <strong>App interativo no seu celular</strong> para voce nunca mais passar vontade nem sofrer com PDFs baguncados.</p>
+    <span class="pill">APP WEB INTERATIVO • 36 RECEITAS ZERO NO CELULAR</span>
+    <h1>Coma <em>bolo fofinho, pão caseiro e sobremesas deliciosas</em> sem açúcar, sem glúten e sem lactose</h1>
+    <p class="lead">Receitas brasileiras práticas prontas em até 15 minutos com ingredientes simples de mercado — num <strong>App interativo no celular</strong> com busca por ingrediente, Cardápio 14 Dias e Lista de Compras no WhatsApp.</p>
 
     <div class="hero-media">
-      <div class="video-card">
-        <video id="heroVid" src="/assets/preview_bolo.mp4" autoplay muted loop playsinline poster="/assets/bolo-chocolate-caseiro.jpg"></video>
-        <button class="sound-btn" id="soundBtn" onclick="toggleSound()">Tocar com som — veja a textura real</button>
+      <div class="video-card" id="heroMediaBox">
+        <img id="heroPoster" src="/assets/bolo-chocolate-caseiro.jpg" alt="Bolo de chocolate fofinho sem açúcar, sem glúten e sem lactose" fetchpriority="high" decoding="async">
+        <button class="sound-btn" id="soundBtn" onclick="playHeroVideo()">▶ Assistir prévia em vídeo (10s)</button>
       </div>
       <div class="side-photos">
         <div class="side-photo">
-          <img src="/assets/pao-caseiro-sem-trigo.jpg" alt="Pao caseiro macio sem gluten">
-          <span>Pao Macio Sem Trigo</span>
+          <img src="/assets/pao-caseiro-sem-trigo.jpg" alt="Pão caseiro macio sem glúten" decoding="async">
+          <span>Pão Macio Sem Trigo</span>
         </div>
         <div class="side-photo">
-          <img src="/assets/mousse-chocolate-morangos.jpg" alt="Mousse cremosa sem acucar com morangos">
+          <img src="/assets/mousse-chocolate-morangos.jpg" alt="Mousse cremosa sem açúcar com morangos" decoding="async">
           <span>Mousse Zero em 5 min</span>
         </div>
       </div>
     </div>
 
-    <a href="#planos" class="btn-cta">QUERO ACESSAR O APP AGORA</a>
+    <div class="hero-price-box">
+      <span class="hero-price-old">De R$ 67,00</span>
+      <span class="hero-price-now">R$ 19,90</span>
+      <span class="hero-price-sub">Pagamento único • Acesso vitalício na hora no Pix ou Cartão (ou Plano Completo + 3 Bônus por R$ 29,90)</span>
+    </div>
+
+    <a href="#planos" class="btn-cta">QUERO AS 36 RECEITAS POR R$ 19,90</a>
     <div class="trust-row">
       <span>Acesso imediato no celular</span>
       <span>•</span>
-      <span>Pix ou Cartao (pagamento unico)</span>
+      <span>Sem mensalidade</span>
       <span>•</span>
       <span>Garantia de 15 dias</span>
     </div>
   </div>
 </section>
 
-<section class="sec sec-bg">
+<section class="sec sec-sage">
   <div class="wrap">
-    <h2>Feito para a cozinha real do dia a dia</h2>
-    <p class="sub">Sem ingredientes caros, sem tecnicas dificeis e sem comida com gosto de dieta.</p>
-    <div class="ben-grid">
-      <div class="ben-item"><span>01. Zero Restricao no Sabor</span>Bolos umidos, paes macios e sobremesas cremosas de verdade</div>
-      <div class="ben-item"><span>02. 100% Zero</span>Sem acucar refinado, sem farinha de trigo e sem lactose</div>
-      <div class="ben-item"><span>03. Rapido (ate 15 min)</span>Filtro exclusivo para receitas expressas de frigideira e Airfryer</div>
-      <div class="ben-item"><span>04. Busca por Ingrediente</span>Digite o que tem na geladeira e o App mostra o que fazer</div>
-      <div class="ben-item"><span>05. Lista de Compras</span>Adicione os ingredientes em 1 toque e copie pro WhatsApp</div>
-      <div class="ben-item"><span>06. Cardapio 14 Dias</span>Combinacoes prontas de cafe, almoco, lanche e sobremesa</div>
-      <div class="ben-item"><span>07. Para Iniciantes</span>Passo a passo numerado com checkboxes que voce marca cozinhando</div>
-      <div class="ben-item"><span>08. Sem Mensalidade</span>Pague uma unica vez e use para sempre no celular ou PC</div>
+    <h2>Veja o que você vai preparar hoje mesmo</h2>
+    <p class="sub">Algumas das 36 receitas brasileiras prontas dentro do App Cozinha Leve Zero:</p>
+    <div class="dish-grid">
+      <div class="dish-card"><img src="/assets/bolo-chocolate-caseiro.jpg" alt="Bolo de Chocolate Fofinho" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">10 MIN • DOCE</span><h3>Bolo de Chocolate Fofinho</h3><p>Massa úmida de cacau 100% com calda brilhante sem açúcar.</p></div></div>
+      <div class="dish-card"><img src="/assets/pao-caseiro-sem-trigo.jpg" alt="Pão Caseiro Macio Sem Glúten" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">SEM TRIGO</span><h3>Pão Caseiro Macio</h3><p>Casquinha dourada e miolo fofinho que não esfarela.</p></div></div>
+      <div class="dish-card"><img src="/assets/mousse-chocolate-morangos.jpg" alt="Mousse de Chocolate com Morango" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">5 MIN • ZERO</span><h3>Mousse com Morango</h3><p>Textura aveludada de confeitaria com apenas 4 ingredientes.</p></div></div>
+      <div class="dish-card"><img src="/assets/pizza-airfryer.jpg" alt="Pizza Crocante na Airfryer" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">AIRFRYER • 12 MIN</span><h3>Pizza Crocante Sem Trigo</h3><p>Massa fininha pronta em minutos na frigideira ou Airfryer.</p></div></div>
+      <div class="dish-card"><img src="/assets/pao-frigideira.jpg" alt="Pão de Frigideira 5 minutos" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">5 MIN • CAFÉ</span><h3>Pão de Frigideira Express</h3><p>Substitui o pão francês no café da manhã sem sujeira.</p></div></div>
+      <div class="dish-card"><img src="/assets/pao-de-queijo.jpg" alt="Pão de Queijo Zero Lactose" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">AIRFRYER • 15 MIN</span><h3>Pão de Queijo Zero Lactose</h3><p>Dourado por fora e macio por dentro usando batata-doce.</p></div></div>
+      <div class="dish-card"><img src="/assets/lasanha-abobrinha.jpg" alt="Lasanha Cremosa de Abobrinha" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">FAMÍLIA</span><h3>Lasanha de Abobrinha</h3><p>Molho cremoso de inhame sem leite de vaca e zero peso.</p></div></div>
+      <div class="dish-card"><img src="/assets/cookies-crocantes.jpg" alt="Cookies Crocantes de Chocolate" loading="lazy" decoding="async"><div class="dish-body"><span class="tag">AIRFRYER • 12 MIN</span><h3>Cookies Crocantes</h3><p>Crocantes por fora, macios por dentro com gotas 70%.</p></div></div>
     </div>
-    <a href="#planos" class="btn-cta">SIM, QUERO COMER BEM COM MAIS LEVEZA</a>
+    <div style="margin-top:22px"><a href="#planos" class="btn-cta">ESCOLHER MEU PLANO (A PARTIR DE R$ 19,90)</a></div>
   </div>
 </section>
 
-<section class="sec sec-sage">
+<section class="sec sec-bg">
   <div class="wrap">
-    <h2>Veja o que voce vai preparar hoje mesmo</h2>
-    <p class="sub">Algumas das 36 receitas brasileiras prontas dentro do App Cozinha Leve Zero:</p>
-    <div class="dish-grid">
-      <div class="dish-card"><img src="/assets/bolo-chocolate-caseiro.jpg" alt="Bolo de Chocolate Fofinho"><div class="dish-body"><span class="tag">10 MIN • DOCE</span><h3>Bolo de Chocolate Fofinho</h3><p>Massa umida de cacau 100% com calda brilhante sem acucar.</p></div></div>
-      <div class="dish-card"><img src="/assets/pao-caseiro-sem-trigo.jpg" alt="Pao Caseiro Macio Sem Gluten"><div class="dish-body"><span class="tag">SEM TRIGO</span><h3>Pao Caseiro Macio</h3><p>Casquinha dourada e miolo fofinho que nao esfarela.</p></div></div>
-      <div class="dish-card"><img src="/assets/mousse-chocolate-morangos.jpg" alt="Mousse de Chocolate com Morango"><div class="dish-body"><span class="tag">5 MIN • ZERO</span><h3>Mousse com Morango</h3><p>Textura aveludada de confeitaria com apenas 4 ingredientes.</p></div></div>
-      <div class="dish-card"><img src="/assets/pizza-airfryer.jpg" alt="Pizza Crocante na Airfryer"><div class="dish-body"><span class="tag">AIRFRYER • 12 MIN</span><h3>Pizza Crocante Sem Trigo</h3><p>Massa fininha pronta em minutos na frigideira ou Airfryer.</p></div></div>
-      <div class="dish-card"><img src="/assets/pao-frigideira.jpg" alt="Pao de Frigideira 5 minutos"><div class="dish-body"><span class="tag">5 MIN • CAFE</span><h3>Pao de Frigideira Express</h3><p>Substitui o pao frances no cafe da manha sem sujeira.</p></div></div>
-      <div class="dish-card"><img src="/assets/pao-de-queijo.jpg" alt="Pao de Queijo Zero Lactose"><div class="dish-body"><span class="tag">AIRFRYER • 15 MIN</span><h3>Pao de Queijo Zero Lactose</h3><p>Dourado por fora e macio por dentro usando batata-doce.</p></div></div>
-      <div class="dish-card"><img src="/assets/lasanha-abobrinha.jpg" alt="Lasanha Cremosa de Abobrinha"><div class="dish-body"><span class="tag">FAMILIA</span><h3>Lasanha de Abobrinha</h3><p>Molho cremoso de inhame sem leite de vaca e zero peso.</p></div></div>
-      <div class="dish-card"><img src="/assets/cookies-crocantes.jpg" alt="Cookies Crocantes de Chocolate"><div class="dish-body"><span class="tag">AIRFRYER • 12 MIN</span><h3>Cookies Crocantes</h3><p>Crocantes por fora, macios por dentro com gotas 70%.</p></div></div>
+    <h2>Feito para a cozinha real do dia a dia</h2>
+    <p class="sub">Sem ingredientes caros, sem técnicas difíceis e sem comida com gosto de dieta.</p>
+    <div class="ben-grid">
+      <div class="ben-item"><span>01. Zero Restrição no Sabor</span>Bolos úmidos, pães macios e sobremesas cremosas de verdade</div>
+      <div class="ben-item"><span>02. 100% Zero</span>Sem açúcar refinado, sem farinha de trigo e sem lactose</div>
+      <div class="ben-item"><span>03. Rápido (até 15 min)</span>Filtro exclusivo para receitas expressas de frigideira e Airfryer</div>
+      <div class="ben-item"><span>04. Busca por Ingrediente</span>Digite o que tem na geladeira e o App mostra o que fazer</div>
+      <div class="ben-item"><span>05. Lista de Compras</span>Adicione os ingredientes em 1 toque e copie pro WhatsApp</div>
+      <div class="ben-item"><span>06. Cardápio 14 Dias</span>Combinações prontas de café, almoço, lanche e sobremesa</div>
+      <div class="ben-item"><span>07. Para Iniciantes</span>Passo a passo numerado com checkboxes que você marca cozinhando</div>
+      <div class="ben-item"><span>08. Sem Mensalidade</span>Pague uma única vez e use para sempre no celular ou PC</div>
     </div>
+    <a href="#planos" class="btn-cta">SIM, QUERO COMER BEM COM MAIS LEVEZA</a>
   </div>
 </section>
 
@@ -439,12 +453,10 @@ const todayStr = new Date().toLocaleDateString('pt-BR');
 document.getElementById('todayDate').textContent = todayStr;
 document.getElementById('todayDate2').textContent = todayStr;
 
-function toggleSound() {
-  const v = document.getElementById('heroVid');
-  const b = document.getElementById('soundBtn');
-  v.muted = !v.muted;
-  if (!v.muted) { v.currentTime = 0; v.play(); b.textContent = 'Som ligado — toque para silenciar'; }
-  else { b.textContent = 'Tocar com som — veja a textura real'; }
+function playHeroVideo() {
+  const box = document.getElementById('heroMediaBox');
+  if (!box) return;
+  box.innerHTML = '<video id="heroVid" src="/assets/preview_bolo.mp4" autoplay loop playsinline controls style="width:100%;height:100%;object-fit:cover"></video>';
 }
 
 const DEMOS = [
@@ -497,8 +509,8 @@ function fireVC() {
   fbq('track', 'ViewContent', { content_name: 'Cozinha Leve Zero', content_ids: ['9151296'], content_type: 'product', value: 29.90, currency: 'BRL' });
 }
 window.addEventListener('scroll', () => {
-  document.getElementById('stickyBar').classList.toggle('show', window.scrollY > 520);
-  if (window.scrollY > 700) fireVC();
+  document.getElementById('stickyBar').classList.toggle('show', window.scrollY > 280);
+  if (window.scrollY > 500) fireVC();
 });
 document.getElementById('btn-checkout-essencial')?.addEventListener('click', () => {
   if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: 'Cozinha Leve Zero - Essencial', content_ids: ['9151296'], content_type: 'product', value: 19.90, currency: 'BRL' });
