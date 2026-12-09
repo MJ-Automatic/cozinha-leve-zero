@@ -167,11 +167,11 @@ fbq('track', 'PageView');
   Condição promocional válida hoje, <strong id="todayDate"></strong> • Pagamento único sem mensalidade • Acesso imediato no Pix
 </div>
 
-<section class="sec sec-white" id="hero" style="padding-top:26px;padding-bottom:34px">
+<section class="sec sec-white" id="hero" style="padding-top:24px;padding-bottom:30px">
   <div class="wrap" style="text-align:center">
-    <span class="pill">APP WEB INTERATIVO • 36 RECEITAS ZERO NO CELULAR</span>
+    <span class="pill">PRÉVIA GRATUITA LIBERADA • TESTE 3 RECEITAS AGORA</span>
     <h1>Coma <em>bolo fofinho, pão caseiro e sobremesas deliciosas</em> sem açúcar, sem glúten e sem lactose</h1>
-    <p class="lead">Receitas brasileiras práticas prontas em até 15 minutos com ingredientes simples de mercado — num <strong>App interativo no celular</strong> com busca por ingrediente, Cardápio 14 Dias e Lista de Compras no WhatsApp.</p>
+    <p class="lead">Receitas brasileiras práticas prontas em até 15 minutos com ingredientes simples de mercado. <strong>Veja abaixo a prévia gratuita de 3 receitas completas</strong> e teste como funciona o App no seu celular.</p>
 
     <div class="hero-media">
       <div class="video-card" id="heroMediaBox">
@@ -190,19 +190,36 @@ fbq('track', 'PageView');
       </div>
     </div>
 
-    <div class="hero-price-box">
-      <span class="hero-price-old">De R$ 67,00</span>
-      <span class="hero-price-now">R$ 19,90</span>
-      <span class="hero-price-sub">Pagamento único • Acesso vitalício na hora no Pix ou Cartão (ou Plano Completo + 3 Bônus por R$ 29,90)</span>
+    <a href="#previa-gratuita" class="btn-cta">VER PRÉVIA GRATUITA AGORA (3 RECEITAS) ↓</a>
+    <div style="margin-top:10px;font-size:0.84rem;color:var(--muted)">
+      Já quer liberar o App completo? <a href="#planos" style="color:#15803D;font-weight:800;text-decoration:underline">Ver todas as 36 receitas (a partir de R$ 19,90) →</a>
     </div>
-
-    <a href="#planos" class="btn-cta">QUERO AS 36 RECEITAS POR R$ 19,90</a>
     <div class="trust-row">
-      <span>Acesso imediato no celular</span>
+      <span>Sem cadastro para testar</span>
       <span>•</span>
-      <span>Sem mensalidade</span>
+      <span>100% Zero Glúten, Lactose e Açúcar</span>
       <span>•</span>
       <span>Garantia de 15 dias</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-cream" id="previa-gratuita" style="padding-top:34px;padding-bottom:38px">
+  <div class="wrap">
+    <div style="text-align:center"><span class="pill pill-amber">PRÉVIA GRATUITA • RECEITAS REAIS DO APP</span></div>
+    <h2>Teste 3 receitas reais agora mesmo</h2>
+    <p class="sub">Escolha uma receita abaixo, marque os ingredientes que você já tem em casa e veja o preparo completo:</p>
+    <div class="demo-box">
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="showDemo(0,this)">Bolo de Chocolate 10m</button>
+        <button class="demo-tab" onclick="showDemo(1,this)">Pão de Frigideira 5m</button>
+        <button class="demo-tab" onclick="showDemo(2,this)">Mousse Zero 5m</button>
+      </div>
+      <div class="demo-panel" id="demoPanel"></div>
+    </div>
+    <div style="margin-top:20px;text-align:center">
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;font-weight:600">Gostou dessas 3? Libere as outras <strong>33 receitas completas</strong> + Cardápio de 14 Dias + Lista de Compras no WhatsApp:</p>
+      <a href="#planos" class="btn-cta">LIBERAR TODAS AS 36 RECEITAS POR R$ 19,90</a>
     </div>
   </div>
 </section>
@@ -245,19 +262,11 @@ fbq('track', 'PageView');
 
 <section class="sec sec-white">
   <div class="wrap">
-    <div style="text-align:center"><span class="pill">TESTE ANTES DE COMPRAR</span></div>
-    <h2>Experimente o App Cozinha Leve Zero agora</h2>
-    <p class="sub">Toque nas abas abaixo e marque os ingredientes — e exatamente assim que o App funciona no seu celular:</p>
-    <div class="demo-box">
-      <div class="demo-tabs">
-        <button class="demo-tab active" onclick="showDemo(0,this)">Bolo de Chocolate 10m</button>
-        <button class="demo-tab" onclick="showDemo(1,this)">Pao de Frigideira 5m</button>
-        <button class="demo-tab" onclick="showDemo(2,this)">Mousse Zero 5m</button>
-      </div>
-      <div class="demo-panel" id="demoPanel"></div>
-    </div>
+    <div style="text-align:center"><span class="pill">O QUE TEM DENTRO DO APP</span></div>
+    <h2>Tudo organizado por categoria no seu celular</h2>
+    <p class="sub">Sem PDFs confusos: abra no celular, filtre por tempo ou ingrediente e cozinhe marcando cada passo.</p>
 
-    <div style="margin-top:26px">
+    <div style="margin-top:20px">
       <h3 style="font-family:'Fraunces',serif;text-align:center;font-size:1.25rem;margin-bottom:8px">Mini-Guia de Substituicoes (Previa do Bonus)</h3>
       <p style="text-align:center;color:var(--muted);font-size:0.88rem;margin-bottom:14px">Clique no ingrediente que voce quer trocar:</p>
       <div class="demo-tabs" style="max-width:600px;margin:0 auto 12px">
@@ -460,15 +469,18 @@ function playHeroVideo() {
 }
 
 const DEMOS = [
-  { t: "Bolo de Chocolate Fofinho (10 min)", s: "Sem acucar, sem trigo e sem lactose — fica super umido.", items: ["3 ovos + 3 colheres (sopa) de cacau 100%", "4 colheres (sopa) de farinha de aveia sem gluten", "3 colheres (sopa) de xilitol + 100 ml de leite de coco", "1 colher (cha) de fermento — asse ou faca em 3 min no micro-ondas"] },
-  { t: "Pao Caseiro de Frigideira (5 min)", s: "Substitui o pao frances no cafe da manha sem sujeira.", items: ["1 ovo + 2 colheres (sopa) de farinha de arroz ou aveia", "1 colher (sopa) de polvilho doce + 2 colheres de agua", "1 pitada de sal + 1/2 colher (cha) de fermento", "Doure 2 min de cada lado em fogo baixo tampado"] },
-  { t: "Mousse de Chocolate com Morango (5 min)", s: "Textura cremosa de confeitaria com apenas 4 ingredientes.", items: ["200 ml de creme de coco bem gelado", "3 colheres (sopa) de cacau 100% + 3 colheres de xilitol", "1 colher (cha) de extrato de baunilha", "Bata 1 minuto e monte em tacinhas com morangos frescos"] }
+  { t: "Bolo de Chocolate Fofinho (10 min)", img: "/assets/bolo-chocolate-caseiro.jpg", s: "Sem açúcar, sem trigo e sem lactose — massa úmida de verdade.", items: ["3 ovos + 3 colheres (sopa) de cacau 100%", "4 colheres (sopa) de farinha de aveia sem glúten", "3 colheres (sopa) de xilitol + 100 ml de leite de coco", "1 colher (chá) de fermento químico"], prep: "Misture os ovos, leite de coco, cacau e xilitol com um garfo. Junte a aveia sem glúten e o fermento por último. Leve em forma untada à Airfryer a 170 °C por 12 min (ou caneca/tigela no micro-ondas por 3 min)." },
+  { t: "Pão Caseiro de Frigideira (5 min)", img: "/assets/pao-frigideira.jpg", s: "Substitui o pão francês no café da manhã sem sujeira.", items: ["1 ovo + 2 colheres (sopa) de farinha de arroz", "1 colher (sopa) de polvilho doce + 2 colheres de água", "1 pitada de sal + 1/2 colher (chá) de fermento"], prep: "Bata o ovo com a água e o sal. Misture a farinha de arroz, o polvilho doce e o fermento até ficar cremoso. Despeje em frigideira pequena untada e doure 2 min de cada lado em fogo bem baixo tampado." },
+  { t: "Mousse de Chocolate com Morango (5 min)", img: "/assets/mousse-chocolate-morangos.jpg", s: "Textura cremosa de confeitaria com apenas 4 ingredientes.", items: ["200 ml de creme de coco bem gelado", "3 colheres (sopa) de cacau 100% + 3 colheres de xilitol", "1 colher (chá) de extrato de baunilha + morangos frescos"], prep: "Bata o creme de coco bem gelado com o cacau, xilitol e baunilha por 1 minuto até aerar. Monte em tacinhas com morangos picados e leve à geladeira por 15 minutos." }
 ];
 function showDemo(i, btn) {
-  if (btn) btn.parentElement.querySelectorAll('.demo-tab').forEach(x => x.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.parentElement.querySelectorAll('.demo-tab').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    fireVC();
+  }
   const m = DEMOS[i];
-  document.getElementById('demoPanel').innerHTML = `<h3>${m.t}</h3><p style="font-size:0.86rem;color:var(--muted)">${m.s}</p><ul class="demo-checks">${m.items.map(it => `<li><input type="checkbox"><span>${it}</span></li>`).join('')}</ul><div style="font-size:0.8rem;color:#15803D;font-weight:700">+ Passo a passo completo e botao "Copiar Lista no WhatsApp" liberados no App</div>`;
+  document.getElementById('demoPanel').innerHTML = `<div style="display:flex;gap:14px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><img src="${m.img}" alt="${m.t}" loading="lazy" style="width:76px;height:76px;border-radius:12px;object-fit:cover;flex-shrink:0"><div style="flex:1;min-width:190px"><h3>${m.t}</h3><p style="font-size:0.84rem;color:var(--muted)">${m.s}</p></div></div><ul class="demo-checks">${m.items.map(it => `<li><input type="checkbox"><span>${it}</span></li>`).join('')}</ul><div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:0.84rem;color:var(--ink);margin-bottom:8px"><strong>Modo de preparo:</strong> ${m.prep}</div><div style="font-size:0.8rem;color:#15803D;font-weight:700">+ 33 outras receitas com foto exclusiva e botão "Copiar Lista no WhatsApp" liberados no App</div>`;
 }
 const SUBS = [
   "<strong>Troque Farinha de Trigo por:</strong> 2 partes de farinha de arroz + 1 parte de polvilho doce (da leveza e evita que o bolo ou pao fique seco e esfarelando).",
@@ -512,12 +524,25 @@ window.addEventListener('scroll', () => {
   document.getElementById('stickyBar').classList.toggle('show', window.scrollY > 280);
   if (window.scrollY > 500) fireVC();
 });
-document.getElementById('btn-checkout-essencial')?.addEventListener('click', () => {
-  if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: 'Cozinha Leve Zero - Essencial', content_ids: ['9151296'], content_type: 'product', value: 19.90, currency: 'BRL' });
-});
-document.getElementById('btn-checkout-completo')?.addEventListener('click', () => {
-  if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: 'Cozinha Leve Zero - Completo', content_ids: ['9151296'], content_type: 'product', value: 29.90, currency: 'BRL' });
-});
+function bindSafeCheckout(id, name, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('click', (e) => {
+    const href = el.href;
+    if (!href) return;
+    e.preventDefault();
+    if (typeof fbq === 'function') {
+      fbq('track', 'InitiateCheckout', { content_name: name, content_ids: ['9151296'], content_type: 'product', value: val, currency: 'BRL' });
+    }
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(`https://www.facebook.com/tr?id=745450161634751&ev=InitiateCheckout&cd[value]=${val}&cd[currency]=BRL&noscript=1`);
+    }
+    el.textContent = 'ABRINDO PAGAMENTO SEGURO...';
+    setTimeout(() => { window.location.href = href; }, 280);
+  });
+}
+bindSafeCheckout('btn-checkout-essencial', 'Cozinha Leve Zero - Essencial', 19.90);
+bindSafeCheckout('btn-checkout-completo', 'Cozinha Leve Zero - Completo', 29.90);
 </script>
 </body>
 </html>
